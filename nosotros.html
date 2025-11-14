@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nosotros | EcoTegido de Paz</title>
+  <meta name="description" content="Quiénes somos en EcoTegido de Paz: propósito, misión, visión, valores, políticas de calidad, equipo, alianzas y metodología. Conoce nuestro talento humano y nuestra historia de impacto." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/images/favicon.png" />
+
+  <!-- Preload hero -->
+  <link rel="preload" as="image"
+        href="assets/images/hero-nosotros@1920x900.webp"
+        imagesrcset="assets/images/hero-nosotros@900x1200.webp 900w, assets/images/hero-nosotros@1920x900.webp 1920w"
+        imagesizes="100vw" fetchpriority="high" />
+
+  <style>
+    :root{
+      --bg:#071612; --surface:#0e1f1d; --text:#eaf7ef; --muted:#9fb2a9; --muted-2:#94A3B8;
+      --ring:#56d87a; --border:rgba(255,255,255,.08); --border-strong:rgba(86,216,122,.35);
+      --pill-bg:rgba(86,216,122,.12); --pill-bd:rgba(86,216,122,.25);
+      --brand-g:#2FC365; --brand-b:#259BE6;
+      --ease-std:cubic-bezier(.22,.61,.36,1); --ease-soft:cubic-bezier(.16,.84,.44,1);
+      --elev-1:0 1px 0 rgba(255,255,255,.04), 0 8px 16px rgba(0,0,0,.20);
+      --elev-2:0 2px 0 rgba(255,255,255,.05), 0 12px 24px rgba(0,0,0,.22);
+      --elev-3:0 4px 0 rgba(255,255,255,.06), 0 18px 36px rgba(0,0,0,.26);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto}
+    .section{padding:4rem 1.25rem}
+    a:focus-visible, button:focus-visible{outline:3px solid rgba(37,155,230,.55); outline-offset:2px}
+
+    /* Header */
+    .site-header{background:#061310;border-bottom:1px solid rgba(255,255,255,.06); position:sticky; top:0; z-index:40}
+    .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}
+    .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;line-height:0;color:inherit}
+    .brand span{font-weight:800;color:#e7fff5}
+    .brand-logo{ width:40px; height:40px; object-fit:contain; transform-origin:left center; transform: scale(1.45); filter: drop-shadow(0 0 1px rgba(255,255,255,.15)); }
+    @media (max-width:768px){ .brand-logo{ transform: scale(1.25); } }
+    .nav{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+    .nav a{ color:#dff7ea;text-decoration:none;padding:.45rem .6rem;border-radius:10px; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .nav a:hover{background:var(--pill-bg)}
+    .nav a[aria-current="page"]{ background:linear-gradient(90deg, rgba(86,216,122,.16), rgba(86,216,122,.10)); border:1px solid var(--border-strong); color:#f2fff8; }
+
+    /* Hero */
+    .page-hero{ position:relative; overflow:hidden; color:#fff; display:grid; place-items:center; text-align:center; min-height:56vh; padding:7rem 1.25rem 3rem; }
+    .hero-bg, .hero-lqip, .hero-gradient{ position:absolute; inset:0 }
+    .hero-bg picture, .hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 40% }
+    .hero-lqip{ z-index:10; background:url('assets/images/hero-nosotros@48x24.webp') center 40%/cover no-repeat; filter:blur(12px); transform:scale(1.04); opacity:.88; transition:opacity .6s ease, filter .6s ease, transform .6s ease; }
+    .hero-gradient{ z-index:20; pointer-events:none; background:linear-gradient(180deg, rgba(3,7,18,.46) 0%, rgba(3,7,18,.42) 38%, rgba(3,7,18,.60) 100%); opacity:.55; transition:opacity .6s ease; }
+    .page-hero.is-loaded .hero-lqip{ opacity:0; filter:blur(0); transform:scale(1) }
+    .page-hero.is-loaded .hero-gradient{ opacity:.68 }
+    @media (max-width:768px){ .page-hero{ min-height:50vh; padding-top:6rem } }
+
+    h1{font-weight:800;font-size:clamp(2rem,4.3vw,3rem);line-height:1.06;letter-spacing:-.016em;margin:.35rem 0 0}
+    h2{font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em;margin:0 0 .6rem}
+    h3{font-weight:700;font-size:clamp(1.1rem,2vw,1.25rem)}
+    p{font-size:clamp(1rem,1.15vw,1.125rem);line-height:1.75}
+    .pill{font-size:.85rem;color:#d7f7ec;background:var(--pill-bg);border:1px solid var(--pill-bd); padding:.25rem .6rem;border-radius:999px;display:inline-flex;align-items:center;gap:.35rem}
+    .muted{color:var(--muted)} .muted-2{color:var(--muted-2)}
+
+    /* Cards base */
+    .cards{display:grid;gap:1rem}
+    @media(min-width:900px){ .cards{grid-template-columns:repeat(3,1fr)} }
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem;box-shadow:0 10px 24px rgba(0,0,0,.16);transition:border-color .25s var(--ease-std), transform .25s var(--ease-soft)}
+    .card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+    .grid{display:grid;gap:1.25rem}
+    @media(min-width:900px){ .grid{grid-template-columns:1.2fr .8fr} }
+
+    /* Equipo (tarjetas) */
+    .team-grid{display:grid; gap:1rem}
+    @media(min-width:720px){ .team-grid{ grid-template-columns: repeat(2, 1fr) } }
+    @media(min-width:1024px){ .team-grid{ grid-template-columns: repeat(4, 1fr) } }
+    .team-card{ position:relative; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); padding:1rem; box-shadow:0 10px 22px rgba(0,0,0,.18); transition: transform .2s var(--ease-soft), border-color .2s var(--ease-std); overflow:hidden; isolation:isolate; }
+    .team-card:hover{ transform:translateY(-1px); border-color:rgba(255,255,255,.12) }
+    .team-card::after{ content:""; position:absolute; inset:-1px; border-radius:inherit; z-index:-1; background: radial-gradient(180px 120px at var(--mx,50%) var(--my,50%), rgba(86,216,122,.16), transparent 60%); pointer-events:none; }
+    .avatar{ aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:rgba(255,255,255,.06); }
+    .avatar img{ width:100%; height:100%; object-fit:cover; }
+    .role{ color:#cfeadd; font-weight:700; margin-top:.5rem }
+    .meta{ display:flex; flex-wrap:wrap; gap:.35rem; margin:.45rem 0 .55rem }
+    .meta .pill{ padding:.2rem .5rem; font-size:.78rem }
+    .social{ display:flex; gap:.5rem; margin-top:.5rem }
+    .social a{ color:#dff7ea; text-decoration:none; border:1px solid rgba(255,255,255,.18); border-radius:10px; padding:.35rem .5rem; font-weight:700; font-size:.9rem }
+    .social a:hover{ background:rgba(255,255,255,.06) }
+    .team-actions{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem }
+    .btn{ appearance:none; border:0; cursor:pointer; border-radius:12px; padding:.75rem .95rem; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:.5rem }
+    .btn-outline{ color:#dff7ea; border:1px solid rgba(255,255,255,.28); background:transparent; }
+    .btn-outline:hover{ border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.06) }
+    .btn-primary{ color:#052b1f; background: linear-gradient(135deg, #56D87A, #59C7FF); box-shadow:var(--elev-2) }
+    .btn-primary:hover{ box-shadow:var(--elev-3); transform:translateY(-1px) }
+
+    /* Overlay de perfil (full-screen) */
+    .profile-overlay{
+      position: fixed; inset: 0; z-index: 120; display: none; place-items: center;
+      background: radial-gradient(1200px 800px at 50% 10%, rgba(86,216,122,.10), transparent 60%),
+                  rgba(0,0,0,.55);
+      backdrop-filter: blur(6px);
+    }
+    .profile-overlay[aria-hidden="false"]{ display: grid; }
+
+    /* Hoja de perfil */
+    .profile-sheet{
+      width: min(1100px, 96vw);
+      max-height: 92vh;
+      overflow: hidden;
+      background:
+        radial-gradient(280px 200px at var(--mx,70%) var(--my,0%), rgba(86,216,122,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      box-shadow: 0 2px 0 rgba(255,255,255,.05), 0 24px 48px rgba(0,0,0,.35);
+      color: var(--text);
+      transform: translateY(10px) scale(.98);
+      opacity: 0;
+      transition: transform .35s cubic-bezier(.22,.61,.36,1), opacity .35s ease;
+    }
+    .profile-overlay[aria-hidden="false"] .profile-sheet{ transform: translateY(0) scale(1); opacity: 1; }
+
+    /* Layout interno hoja */
+    .profile-body{ display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 980px){ .profile-body{ grid-template-columns: 1.5fr .9fr; } }
+
+    /* Header de hoja */
+    .profile-header{
+      display: grid; grid-template-columns: 88px 1fr auto; gap: .9rem; align-items: center;
+      padding: 1rem 1rem .5rem 1rem; border-bottom: 1px solid rgba(255,255,255,.08);
+      position: sticky; top: 0; z-index: 2; background: linear-gradient(180deg, rgba(14,31,29,.92), rgba(14,31,29,.86));
+      backdrop-filter: blur(4px);
+    }
+    .profile-avatar{
+      width: 88px; height: 88px; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.05);
+    }
+    .profile-title h3{ margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 800; }
+    .profile-title .role{ color: #cfeadd; font-weight: 700; margin-top: .25rem }
+    .profile-actions{ display: flex; gap: .5rem; align-items: center; }
+    .profile-close{
+      appearance: none; border: 0; cursor: pointer; border-radius: 10px;
+      padding: .5rem .7rem; color: #dff7ea; font-weight: 800;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18);
+    }
+    .profile-close:hover{ background: rgba(255,255,255,.1) }
+
+    /* Tabs */
+    .profile-tabs{ display: flex; gap: .5rem; padding: .6rem 1rem; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .tab-btn{
+      appearance: none; border: 0; cursor: pointer; border-radius: 999px;
+      padding: .45rem .75rem; font-weight: 800; color: #dff7ea;
+      background: var(--pill-bg); border: 1px solid var(--pill-bd);
+    }
+    .tab-btn[aria-selected="true"]{
+      background: linear-gradient(90deg, rgba(86,216,122,.22), rgba(86,216,122,.10));
+      border-color: var(--border-strong); color: #04271c;
+    }
+
+    /* Contenido + Sidebar */
+    .profile-main{ padding: 1rem; overflow: auto; max-height: calc(92vh - 168px); }
+    .profile-section{ display: none; }
+    .profile-section[aria-hidden="false"]{ display: grid; gap: .6rem; }
+
+    .profile-aside{ padding: 1rem; border-left: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02) }
+    @media (max-width: 979px){ .profile-aside{ border-left: 0; border-top: 1px solid rgba(255,255,255,.08) } }
+
+    .metrics{ display: grid; gap: .5rem }
+    .metric{
+      background: #0b1916; border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+      padding: .8rem 1rem; display: grid; gap: .15rem
+    }
+    .metric strong{ font-size: 1.1rem }
+    .profile-cta{ display: grid; gap: .5rem; margin-top: .6rem }
+    .profile-cta .btn{ border-radius: 12px; padding: .8rem 1rem; font-weight: 800; text-decoration: none; display: inline-flex; justify-content: center }
+    .profile-cta .btn-primary{ color:#052b1f; background: linear-gradient(135deg, #56D87A, #59C7FF) }
+    .profile-cta .btn-outline{ color:#dff7ea; border:1px solid rgba(255,255,255,.28); }
+
+    /* Listas ricas */
+    .klist{ list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem }
+    .kitem{ background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 10px; padding: .6rem .75rem }
+
+    /* Alianzas */
+    .logo-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:1rem; align-items:center }
+    @media(min-width:760px){ .logo-grid{ grid-template-columns: repeat(5, 1fr) } }
+    .ally{ background:#0b1916; border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:1rem; display:grid; place-items:center; height:88px; }
+    .ally img{ max-height:56px; width:auto; filter: saturate(.9) brightness(.95) }
+
+    /* Timeline */
+    .timeline{ display:grid; gap:1rem; position:relative }
+    .timeline::before{ content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background:rgba(86,216,122,.35) }
+    .event{ display:grid; grid-template-columns: 28px 1fr; gap:.6rem; align-items:flex-start }
+    .dot{ width:24px; height:24px; border-radius:999px; background:linear-gradient(135deg,#56D87A,#59C7FF); box-shadow:0 0 0 3px rgba(86,216,122,.25) }
+    .event .card{ padding:.8rem 1rem }
+
+    /* CTA final */
+    .cta{ background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:1.2rem; text-align:center; box-shadow: var(--elev-2) }
+
+    /* Footer */
+    .site-footer{border-top:1px solid rgba(255,255,255,.08);padding:2rem 0}
+
+    /* Acordeón */
+    .accordion{ display:grid; gap:.6rem }
+    .ac-item{ border:1px solid rgba(255,255,255,.08); border-radius:12px; overflow:hidden; background: rgba(255,255,255,.03) }
+    .ac-h{ display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding:.85rem 1rem; cursor:pointer; user-select:none }
+    .ac-h h3{ margin:0; font-size:1.05rem }
+    .ac-c{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease-soft), padding .25s var(--ease-soft); padding:0 1rem }
+    .ac-item[aria-expanded="true"] .ac-c{ padding: .2rem 1rem 1rem }
+    .chev{ transition: transform .25s var(--ease-soft) }
+    .ac-item[aria-expanded="true"] .chev{ transform: rotate(180deg) }
+
+    /* Etiquetas */
+    .tagbar{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.5rem }
+    .tag{ background: var(--pill-bg); border:1px solid var(--pill-bd); color:#d7f7ec; padding:.25rem .5rem; border-radius:999px; font-size:.8rem }
+
+    /* Bloques destacados */
+    .block{ background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:1rem; box-shadow: var(--elev-1) }
+    .kpis{ display:grid; grid-template-columns: repeat(2, 1fr); gap:.6rem }
+    @media(min-width:780px){ .kpis{ grid-template-columns: repeat(4, 1fr) } }
+    .kpi{ background:#0b1916; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:.9rem 1rem; text-align:center }
+    .kpi strong{ font-size:1.35rem }
+
+    /* Sección anclada navegación secundaria */
+    .subnav{ position:sticky; top:64px; z-index:5; background: rgba(14,31,29,.8); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .subnav .container{ display:flex; gap:.5rem; overflow:auto; padding:.6rem 1.25rem }
+    .subnav a{ text-decoration:none; color:#dff7ea; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:.35rem .65rem; white-space:nowrap; font-weight:700 }
+    .subnav a:hover{ background: rgba(255,255,255,.06) }
+    .subnav a[aria-current="true"]{ border-color: var(--border-strong); background: var(--pill-bg); color:#eafff4 }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img class="brand-logo" src="assets/images/logo_ppl.png" alt="EcoTegido de Paz" width="40" height="40">
+        <span>EcoTegido de Paz</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="impacto.html">Impacto</a>
+        <a href="nosotros.html" aria-current="page">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Subnav anclada -->
+  <nav class="subnav" aria-label="Secciones de Nosotros">
+    <div class="container">
+      <a href="#proposito" data-subnav>Propósito</a>
+      <a href="#mision-vision" data-subnav>Misión y Visión</a>
+      <a href="#valores" data-subnav>Valores</a>
+      <a href="#politicas" data-subnav>Políticas</a>
+      <a href="#metodologia" data-subnav>Metodología</a>
+      <a href="#equipo" data-subnav>Equipo</a>
+      <a href="#alianzas" data-subnav>Alianzas</a>
+      <a href="#historia" data-subnav>Historia</a>
+      <a href="#faq" data-subnav>FAQ</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="hero-title">
+    <div class="hero-lqip" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 768px)" srcset="assets/images/hero-nosotros@900x1200.webp">
+        <img src="assets/images/hero-nosotros@1920x900.webp" alt="" decoding="async" width="1920" height="900" />
+      </picture>
+    </div>
+    <div class="hero-gradient" aria-hidden="true"></div>
+
+    <div class="container" style="position:relative;z-index:30">
+      <p class="pill" aria-hidden="true">Propósito social y ambiental</p>
+      <h1 id="hero-title">Quiénes somos</h1>
+      <p class="muted-2" style="max-width:920px;margin:.35rem auto 0">
+        Construimos soluciones integrales para dignificar la vida y la paz en los territorios, con evidencia y participación.
+      </p>
+      <p style="margin-top:.6rem"><a class="pill" href="#proposito">Nuestro propósito</a></p>
+    </div>
+
+    <!-- Highlights -->
+    <div class="container" style="position:relative;z-index:30;margin-top:1.25rem">
+      <div class="cards">
+        <div class="card">
+          <strong>Mejorar la calidad de vida</strong>
+          <p class="muted" style="margin:.35rem 0 0">de poblaciones vulnerables mediante proyectos sociales y altruistas.</p>
+        </div>
+        <div class="card">
+          <strong>Planificación responsable</strong>
+          <p class="muted" style="margin:.35rem 0 0">con uso sostenible de recursos naturales y talento humano.</p>
+        </div>
+        <div class="card">
+          <strong>Alianzas interdisciplinarias</strong>
+          <p class="muted" style="margin:.35rem 0 0">para impacto sostenible con evidencia verificada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Propósito + enfoque -->
+  <section id="proposito" class="section">
+    <div class="container grid">
+      <article class="card" aria-labelledby="p-title">
+        <h2 id="p-title" style="margin-top:0">Nuestro propósito</h2>
+        <p class="muted">Diseñamos e implementamos proyectos de restauración ecológica, economía circular y agua, integrando datos abiertos, participación comunitaria y alianzas para resultados verificables.</p>
+        <ul style="list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem">
+          <li><span class="pill">Evidencia y trazabilidad</span></li>
+          <li><span class="pill">Enfoque territorial</span></li>
+          <li><span class="pill">Colaboración multiactor</span></li>
+        </ul>
+        <div class="tagbar" aria-hidden="true" style="margin-top:.75rem">
+          <span class="tag">Restauración</span><span class="tag">Agua</span><span class="tag">Economía Circular</span><span class="tag">Educación</span>
+        </div>
+      </article>
+
+      <aside class="card" aria-labelledby="e-title">
+        <h2 id="e-title" style="margin-top:0">Enfoques de impacto</h2>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.6rem">
+          <li>• Restauración de corredores, bosques y humedales</li>
+          <li>• Recarga hídrica y calidad de agua</li>
+          <li>• Trazabilidad y economía circular</li>
+          <li>• Educación ambiental y gobernanza</li>
+        </ul>
+        <div class="kpis" style="margin-top:.8rem">
+          <div class="kpi"><strong>+15 ha</strong><div class="muted">Restauradas</div></div>
+          <div class="kpi"><strong>2</strong><div class="muted">Corredores</div></div>
+          <div class="kpi"><strong>4</strong><div class="muted">Pilotos traza</div></div>
+          <div class="kpi"><strong>300+</strong><div class="muted">Personas formadas</div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Misión y Visión -->
+  <section id="mision-vision" class="section" aria-labelledby="mv-title">
+    <div class="container grid">
+      <article class="card" aria-labelledby="m-title">
+        <h2 id="mv-title" style="margin-top:0">Misión y Visión</h2>
+        <h3 id="m-title">Misión</h3>
+        <p class="muted">Contribuir al desarrollo humano sostenible de comunidades vulnerables en Colombia mediante proyectos sociales y ambientales que aprovechan responsablemente los recursos naturales y el talento humano, integrando tecnología, participación y alianzas para elevar la calidad de vida y fortalecer la paz territorial.</p>
+        <h3 style="margin-top:.75rem">Visión</h3>
+        <p class="muted">Para 2030 ser una organización referente en restauración ecológica, economía circular y gobernanza del agua en la región andina, reconocida por su trazabilidad de resultados, su capacidad de articulación multiactor y su contribución verificable a la dignificación de la vida y la construcción de paz.</p>
+      </article>
+
+      <aside class="card" aria-labelledby="o-title">
+        <h3 id="o-title" style="margin-top:0">Objetivos estratégicos</h3>
+        <ul class="klist">
+          <li class="kitem">Impulsar proyectos integrales en socioeconómico, ambiental, agropecuario, cultural y turístico con enfoque territorial.</li>
+          <li class="kitem">Fortalecer capacidades locales a través de formación, asistencia técnica y metodologías participativas.</li>
+          <li class="kitem">Asegurar la trazabilidad y evaluación de impacto con datos abiertos y tableros de indicadores.</li>
+          <li class="kitem">Promover alianzas público–privadas y académicas para escalar resultados sostenibles.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section id="valores" class="section" aria-labelledby="valores-title">
+    <div class="container">
+      <h2 id="valores-title">Valores institucionales</h2>
+      <div class="cards">
+        <div class="card">
+          <strong>Integridad</strong>
+          <p class="muted">Actuamos con transparencia, rendición de cuentas y respeto por la normatividad.</p>
+        </div>
+        <div class="card">
+          <strong>Respeto por el territorio</strong>
+          <p class="muted">Ponemos la vida y la biodiversidad en el centro de las decisiones.</p>
+        </div>
+        <div class="card">
+          <strong>Colaboración</strong>
+          <p class="muted">Trabajamos con comunidades, instituciones y empresa para cocrear soluciones.</p>
+        </div>
+        <div class="card">
+          <strong>Innovación útil</strong>
+          <p class="muted">Usamos tecnología apropiada para resolver problemas reales con evidencia.</p>
+        </div>
+        <div class="card">
+          <strong>Equidad</strong>
+          <p class="muted">Enfoque diferencial: género, generaciones, pueblos y ruralidad.</p>
+        </div>
+        <div class="card">
+          <strong>Aprendizaje abierto</strong>
+          <p class="muted">Compartimos conocimiento y datos para acelerar el impacto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Políticas -->
+  <section id="politicas" class="section" aria-labelledby="politicas-title">
+    <div class="container">
+      <h2 id="politicas-title">Políticas institucionales</h2>
+      <div class="grid">
+        <article class="block">
+          <h3>Política de calidad</h3>
+          <p class="muted">Planificamos y ejecutamos proyectos con estándares verificables, gestión de riesgos y mejora continua. Medimos satisfacción de aliados y comunidades, y publicamos indicadores clave de proceso y resultado.</p>
+          <ul class="klist" style="margin-top:.6rem">
+            <li class="kitem">Gestión por procesos y tableros de control.</li>
+            <li class="kitem">Métricas: cumplimiento técnico, tiempos, seguridad y satisfacción.</li>
+            <li class="kitem">Lecciones aprendidas y auditorías internas periódicas.</li>
+          </ul>
+        </article>
+
+        <article class="block">
+          <h3>Ética y cumplimiento</h3>
+          <p class="muted">Cumplimos la normatividad socioambiental, los derechos humanos y el DIH. Cero tolerancia a corrupción y conflictos de interés. Mecanismos de quejas y reclamos accesibles y trazables.</p>
+          <ul class="klist" style="margin-top:.6rem">
+            <li class="kitem">Debida diligencia socioambiental y legal.</li>
+            <li class="kitem">Matrices de cumplimiento y control documental.</li>
+            <li class="kitem">Canal de integridad y protección de denunciantes.</li>
+          </ul>
+        </article>
+
+        <article class="block">
+          <h3>Ambiental y seguridad</h3>
+          <p class="muted">Prevenimos, mitigamos y compensamos impactos. Seguridad y salud en el trabajo en campo y oficinas; protocolos para trabajo con comunidades y zonas sensibles.</p>
+          <ul class="klist" style="margin-top:.6rem">
+            <li class="kitem">Evaluación de impactos y medidas de manejo.</li>
+            <li class="kitem">Gestión de residuos y economía circular.</li>
+            <li class="kitem">Capacitación en SST y primeros auxilios.</li>
+          </ul>
+        </article>
+
+        <article class="block">
+          <h3>Datos y transparencia</h3>
+          <p class="muted">Protegemos datos personales y promovemos datos abiertos de impacto. Trazabilidad de la información desde campo hasta tableros públicos.</p>
+          <ul class="klist" style="margin-top:.6rem">
+            <li class="kitem">Política de privacidad y consentimiento informado.</li>
+            <li class="kitem">ETL documentados, control de versiones y respaldo.</li>
+            <li class="kitem">Publicación responsable de indicadores.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodología -->
+  <section id="metodologia" class="section" aria-labelledby="meto-title">
+    <div class="container grid">
+      <article class="card">
+        <h2 id="meto-title" style="margin-top:0">Nuestra metodología</h2>
+        <ol style="margin:0; padding-left:1.1rem">
+          <li><strong>Diagnóstico participativo</strong> — lectura territorial, líneas base y mapeo de actores.</li>
+          <li><strong>Codiseño</strong> — alternativas técnicas apropiadas y rutas de licenciamiento.</li>
+          <li><strong>Ejecución</strong> — protocolos de campo, seguridad y adquisiciones responsables.</li>
+          <li><strong>Monitoreo y trazabilidad</strong> — captura móvil, ETL, tableros y auditoría.</li>
+          <li><strong>Aprendizaje y escalamiento</strong> — lecciones aprendidas y transferencia.</li>
+        </ol>
+        <div class="tagbar" style="margin-top:.8rem">
+          <span class="tag">QGIS</span><span class="tag">Kobo</span><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">Metabase</span>
+        </div>
+      </article>
+      <aside class="card" aria-labelledby="cert-title">
+        <h3 id="cert-title" style="margin-top:0">Certificaciones y estándares</h3>
+        <ul class="klist">
+          <li class="kitem">Buenas prácticas de restauración y monitoreo participativo.</li>
+          <li class="kitem">Gestión de calidad basada en mejora continua.</li>
+          <li class="kitem">Protección de datos y consentimiento informado.</li>
+        </ul>
+        <p class="muted" style="margin-top:.35rem">Compartimos lineamientos y formatos bajo solicitud.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Talento humano (colaboradores) -->
+  <section id="equipo" class="section" aria-labelledby="equipo-title">
+    <div class="container">
+      <header style="text-align:center; max-width:780px; margin:0 auto 1rem">
+        <h2 id="equipo-title">Talento humano</h2>
+        <p class="muted">Equipo interdisciplinario que integra ciencia, tecnología, derecho y diseño para soluciones sostenibles.</p>
+      </header>
+
+      <div class="team-grid">
+        <!-- Aleyda Chaves -->
+        <article class="team-card" data-team="p1">
+          <div class="avatar" aria-hidden="true">
+            <img src="assets/images/team/p1@640.webp" alt="Foto de Aleyda Chaves" width="320" height="320" loading="lazy" decoding="async">
+          </div>
+          <h3 style="margin:.6rem 0 0">Aleyda Chaves</h3>
+          <div class="role">Ing. Ambiental — Restauración y Agua</div>
+          <p class="muted" style="margin:.35rem 0 0">Diseño y ejecución de proyectos de restauración, recarga hídrica y monitoreo participativo.</p>
+          <div class="meta">
+            <span class="pill">Corredores</span>
+            <span class="pill">Calidad H2O</span>
+            <span class="pill">Monitoreo</span>
+          </div>
+          <div class="social">
+            <a href="#" aria-label="LinkedIn de Aleyda Chaves">LinkedIn</a>
+          </div>
+          <div class="team-actions">
+            <button class="btn btn-outline" data-profile="#profile-p1">Ver perfil</button>
+          </div>
+        </article>
+
+        <!-- Jhonny Cortes -->
+        <article class="team-card" data-team="p2">
+          <div class="avatar" aria-hidden="true">
+            <img src="assets/images/team/p2@640.webp" alt="Foto de Jhonny Cortes" width="320" height="320" loading="lazy" decoding="async">
+          </div>
+          <h3 style="margin:.6rem 0 0">Jhonny Cortes</h3>
+          <div class="role">Ing. de Sistemas — Datos y Plataformas</div>
+          <p class="muted" style="margin:.35rem 0 0">Trazabilidad, tableros y automatización para decisiones basadas en evidencia.</p>
+          <div class="meta">
+            <span class="pill">Trazabilidad</span>
+            <span class="pill">KPIs</span>
+            <span class="pill">Integraciones</span>
+          </div>
+          <div class="social">
+            <a href="#" aria-label="LinkedIn de Jhonny Cortes">LinkedIn</a>
+            <a href="#" aria-label="Portafolio de Jhonny Cortes">Portafolio</a>
+          </div>
+          <div class="team-actions">
+            <button class="btn btn-outline" data-profile="#profile-p2">Ver perfil</button>
+          </div>
+        </article>
+
+        <!-- Cony Guzmán -->
+        <article class="team-card" data-team="p3">
+          <div class="avatar" aria-hidden="true">
+            <img src="assets/images/team/p3@640.webp" alt="Foto de Cony Guzmán" width="320" height="320" loading="lazy" decoding="async">
+          </div>
+          <h3 style="margin:.6rem 0 0">Cony Guzmán</h3>
+          <div class="role">Abogada — Gobernanza y Cumplimiento</div>
+          <p class="muted" style="margin:.35rem 0 0">Enfoque jurídico para licenciamiento, participación y acuerdos comunitarios.</p>
+          <div class="meta">
+            <span class="pill">Derecho ambiental</span>
+            <span class="pill">Licencias</span>
+            <span class="pill">Participación</span>
+          </div>
+          <div class="social">
+            <a href="#" aria-label="LinkedIn de Cony Guzmán">LinkedIn</a>
+          </div>
+          <div class="team-actions">
+            <button class="btn btn-outline" data-profile="#profile-p3">Ver perfil</button>
+          </div>
+        </article>
+
+        <!-- Henry Cañares -->
+        <article class="team-card" data-team="p4">
+          <div class="avatar" aria-hidden="true">
+            <img src="assets/images/team/p4@640.webp" alt="Foto de Henry Cañares" width="320" height="320" loading="lazy" decoding="async">
+          </div>
+          <h3 style="margin:.6rem 0 0">Henry Cañares</h3>
+          <div class="role">Arquitecto — Diseño Territorial</div>
+          <p class="muted" style="margin:.35rem 0 0">Arquitectura bioclimática y espacios para educación y restauración.</p>
+          <div class="meta">
+            <span class="pill">Bioclimática</span>
+            <span class="pill">Espacio público</span>
+            <span class="pill">Paisajismo</span>
+          </div>
+          <div class="social">
+            <a href="#" aria-label="LinkedIn de Henry Cañares">LinkedIn</a>
+            <a href="#" aria-label="Portafolio de Henry Cañares">Portafolio</a>
+          </div>
+          <div class="team-actions">
+            <button class="btn btn-outline" data-profile="#profile-p4">Ver perfil</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alianzas -->
+  <section id="alianzas" class="section" aria-labelledby="aliados-title">
+    <div class="container">
+      <header style="text-align:center; max-width:780px; margin:0 auto 1rem">
+        <h2 id="aliados-title">Alianzas</h2>
+        <p class="muted">Trabajamos con academia, instituciones públicas y sector privado para ampliar el impacto.</p>
+      </header>
+      <div class="logo-grid" role="list">
+        <div class="ally" role="listitem"><img src="assets/images/aliados/a1.webp" alt="Universidad [X]" loading="lazy" decoding="async"></div>
+        <div class="ally" role="listitem"><img src="assets/images/aliados/a2.webp" alt="Alcaldía [Y]" loading="lazy" decoding="async"></div>
+        <div class="ally" role="listitem"><img src="assets/images/aliados/a3.webp" alt="Empresa [Z]" loading="lazy" decoding="async"></div>
+        <div class="ally" role="listitem"><img src="assets/images/aliados/a4.webp" alt="ONG [W]" loading="lazy" decoding="async"></div>
+        <div class="ally" role="listitem"><img src="assets/images/aliados/a5.webp" alt="Red [R]" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nuestra historia -->
+  <section id="historia" class="section" aria-labelledby="historia-title">
+    <div class="container">
+      <h2 id="historia-title">Nuestra historia</h2>
+      <div class="timeline">
+        <div class="event">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="card"><strong>2023</strong><p class="muted" style="margin:.25rem 0 0">Nace EcoTegido de Paz con foco en restauración y educación ambiental.</p></div>
+        </div>
+        <div class="event">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="card"><strong>2024</strong><p class="muted" style="margin:.25rem 0 0">+15 ha restauradas y primeros pilotos de trazabilidad en economía circular.</p></div>
+        </div>
+        <div class="event">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="card"><strong>2025</strong><p class="muted" style="margin:.25rem 0 0">Escalamiento regional con aliados y panel público de indicadores.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voluntariado y convocatorias (acordeón) -->
+  <section class="section" aria-labelledby="vol-title">
+    <div class="container">
+      <h2 id="vol-title">Voluntariado y convocatorias</h2>
+      <div class="accordion" id="acc">
+        <div class="ac-item" aria-expanded="false">
+          <div class="ac-h"><h3>Voluntariado en restauración</h3><span class="chev">⌄</span></div>
+          <div class="ac-c">
+            <p class="muted">Participa en jornadas de siembra, monitoreo y educación. Recibirás inducción, materiales y certificación de horas.</p>
+            <a class="btn btn-primary" href="contacto.html">Quiero postularme</a>
+          </div>
+        </div>
+        <div class="ac-item" aria-expanded="false">
+          <div class="ac-h"><h3>Pasantías de datos y trazabilidad</h3><span class="chev">⌄</span></div>
+          <div class="ac-c">
+            <p class="muted">Apoya ETL, tableros y captura móvil. Requisitos: bases en SQL o Python y afinidad socioambiental.</p>
+            <a class="btn btn-outline" href="contacto.html">Enviar interés</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <div class="accordion">
+        <div class="ac-item" aria-expanded="false">
+          <div class="ac-h"><h3>¿Cómo aseguramos la calidad de los proyectos?</h3><span class="chev">⌄</span></div>
+          <div class="ac-c">
+            <p class="muted">Plan de calidad con cronogramas, responsables, criterios técnicos y tableros de control; auditorías internas y lecciones aprendidas.</p>
+          </div>
+        </div>
+        <div class="ac-item" aria-expanded="false">
+          <div class="ac-h"><h3>¿Publican indicadores?</h3><span class="chev">⌄</span></div>
+          <div class="ac-c">
+            <p class="muted">Sí. Priorizamos datos abiertos de proceso y resultado, resguardando datos personales con consentimiento informado.</p>
+          </div>
+        </div>
+        <div class="ac-item" aria-expanded="false">
+          <div class="ac-h"><h3>¿Trabajan con entidades públicas y privadas?</h3><span class="chev">⌄</span></div>
+          <div class="ac-c">
+            <p class="muted">Sí. Creamos convenios, uniones temporales y alianzas con academia, gobierno y empresa para escalar impacto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h2 style="margin:.2rem 0 .4rem">¿Colaboramos?</h2>
+        <p class="muted" style="margin:0 0 .8rem">Conversemos sobre proyectos con evidencia verificable en tu territorio.</p>
+        <div style="display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap">
+          <a class="btn btn-primary" href="contacto.html">Escríbenos</a>
+          <a class="btn btn-outline" href="https://wa.me/573216047921?text=Hola%20EcoTegido%20de%20Paz%2C%20quiero%20colaborar" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="display:grid;gap:1rem">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <img src="assets/images/logo_ppl.png" alt="EcoTegido de Paz" width="28" height="28" />
+        <strong>EcoTegido de Paz</strong>
+      </div>
+      <div class="muted" style="font-size:.95rem">© <span id="y"></span> EcoTegido de Paz. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- Perfiles avanzados (hojas) -->
+  <!-- Aleyda Chaves -->
+  <div class="profile-overlay" id="profile-p1" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profile-p1-title">
+    <div class="profile-sheet" tabindex="-1">
+      <header class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">
+          <img src="assets/images/team/p1@640.webp" alt="" width="176" height="176" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="profile-title">
+          <h3 id="profile-p1-title">Aleyda Chaves</h3>
+          <div class="role">Ing. Ambiental — Restauración y Agua</div>
+          <div class="meta" style="margin-top:.35rem; display:flex; gap:.35rem; flex-wrap:wrap">
+            <span class="pill">Corredores</span><span class="pill">Calidad H2O</span><span class="pill">Monitoreo</span>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn-outline" href="#" aria-label="LinkedIn de Aleyda Chaves">LinkedIn</a>
+          <button class="profile-close" data-profile-close>Salir</button>
+        </div>
+      </header>
+
+      <nav class="profile-tabs" aria-label="Secciones de perfil" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="resumen">Resumen</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="experiencia">Experiencia</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="proyectos">Proyectos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="publicaciones">Publicaciones</button>
+      </nav>
+
+      <div class="profile-body">
+        <main class="profile-main">
+          <section class="profile-section" data-section="resumen" aria-hidden="false">
+            <p class="muted">Ingeniera ambiental con enfoque en restauración ecológica y gestión del recurso hídrico. Integra monitoreo participativo, ciencia abierta y alianzas con comunidades y academia para resultados verificables.</p>
+            <ul class="klist">
+              <li class="kitem"><strong>Especialidades:</strong> restauración de bosques y humedales, recarga hídrica, indicadores de biodiversidad.</li>
+              <li class="kitem"><strong>Logros:</strong> +15 ha restauradas; 2 corredores funcionales; protocolos de monitoreo comunitario implementados.</li>
+              <li class="kitem"><strong>Herramientas:</strong> QGIS, R, Kobo, eDNA básico, fototrampeo.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="experiencia" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>2022–hoy:</strong> Coordinación de Restauración — EcoTegido de Paz.</li>
+              <li class="kitem"><strong>2018–2022:</strong> Consultoría en restauración — Andes Nororientales.</li>
+              <li class="kitem"><strong>2015–2018:</strong> Monitoreo de biodiversidad — Red de humedales.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="proyectos" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>Corredor Alto del Río</strong> — 8 ha, monitoreo de aves e insectos (2024–2025).</li>
+              <li class="kitem"><strong>Humedal La Esperanza</strong> — revegetación y cercas vivas (2023–2024).</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="publicaciones" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem">Chaves, A. (2023). Indicadores de conectividad en bosques andinos. Revista X.</li>
+              <li class="kitem">Guía de restauración participativa (2024). EcoTegido de Paz.</li>
+            </ul>
+          </section>
+        </main>
+        <aside class="profile-aside">
+          <div class="metrics">
+            <div class="metric"><strong>+15 ha</strong><span class="muted">Restauradas</span></div>
+            <div class="metric"><strong>2</strong><span class="muted">Corredores</span></div>
+            <div class="metric"><strong>3</strong><span class="muted">Protocolos</span></div>
+          </div>
+          <div class="profile-cta">
+            <a class="btn btn-primary" href="contacto.html">Invitar a proyecto</a>
+            <a class="btn btn-outline" href="#">Escribir por email</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jhonny Cortes -->
+  <div class="profile-overlay" id="profile-p2" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profile-p2-title">
+    <div class="profile-sheet" tabindex="-1">
+      <header class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">
+          <img src="assets/images/team/p2@640.webp" alt="" width="176" height="176" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="profile-title">
+          <h3 id="profile-p2-title">Jhonny Cortes</h3>
+          <div class="role">Ing. de Sistemas — Datos y Plataformas</div>
+          <div class="meta" style="margin-top:.35rem; display:flex; gap:.35rem; flex-wrap:wrap">
+            <span class="pill">Trazabilidad</span><span class="pill">KPIs</span><span class="pill">Integraciones</span>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn-outline" href="#" aria-label="LinkedIn de Jhonny Cortes">LinkedIn</a>
+          <button class="profile-close" data-profile-close>Salir</button>
+        </div>
+      </header>
+
+      <nav class="profile-tabs" aria-label="Secciones de perfil" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="resumen">Resumen</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="experiencia">Experiencia</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="proyectos">Proyectos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="publicaciones">Publicaciones</button>
+      </nav>
+
+      <div class="profile-body">
+        <main class="profile-main">
+          <section class="profile-section" data-section="resumen" aria-hidden="false">
+            <p class="muted">Ingeniero de sistemas orientado a productos de datos para impacto social y ambiental. Desarrolla tableros, flujos ETL y APIs de trazabilidad que conectan campo, comunidades y tomadores de decisión.</p>
+            <ul class="klist">
+              <li class="kitem"><strong>Especialidades:</strong> integración de datos, analítica descriptiva, automatización de reportes.</li>
+              <li class="kitem"><strong>Logros:</strong> +30% mejora en tasa de aprovechamiento con tableros y alertas; reducción de tiempos de reporte.</li>
+              <li class="kitem"><strong>Herramientas:</strong> PostgreSQL, Python, Power BI/Metabase, QGIS, plataformas low-code.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="experiencia" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>2023–hoy:</strong> Lead de Datos — EcoTegido de Paz.</li>
+              <li class="kitem"><strong>2019–2023:</strong> Desarrollador de software — proyectos sector público y ONG.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="proyectos" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>Plataforma de trazabilidad</strong> — captura móvil + API + dashboard (2024–2025).</li>
+              <li class="kitem"><strong>Panel de indicadores</strong> — KPIs de restauración y agua en tiempo casi real (2024).</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="publicaciones" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem">Cortes, J. (2024). Flujos de datos para economía circular. Nota técnica.</li>
+            </ul>
+          </section>
+        </main>
+        <aside class="profile-aside">
+          <div class="metrics">
+            <div class="metric"><strong>+30%</strong><span class="muted">Tasa aprovechamiento</span></div>
+            <div class="metric"><strong>12</strong><span class="muted">Integraciones</span></div>
+            <div class="metric"><strong>4</strong><span class="muted">Dashboards</span></div>
+          </div>
+          <div class="profile-cta">
+            <a class="btn btn-primary" href="contacto.html">Explorar integración</a>
+            <a class="btn btn-outline" href="#">Portafolio</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cony Guzmán -->
+  <div class="profile-overlay" id="profile-p3" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profile-p3-title">
+    <div class="profile-sheet" tabindex="-1">
+      <header class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">
+          <img src="assets/images/team/p3@640.webp" alt="" width="176" height="176" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="profile-title">
+          <h3 id="profile-p3-title">Cony Guzmán</h3>
+          <div class="role">Abogada — Gobernanza y Cumplimiento</div>
+          <div class="meta" style="margin-top:.35rem; display:flex; gap:.35rem; flex-wrap:wrap">
+            <span class="pill">Derecho ambiental</span><span class="pill">Licencias</span><span class="pill">Participación</span>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn-outline" href="#" aria-label="LinkedIn de Cony Guzmán">LinkedIn</a>
+          <button class="profile-close" data-profile-close>Salir</button>
+        </div>
+      </header>
+
+      <nav class="profile-tabs" aria-label="Secciones de perfil" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="resumen">Resumen</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="experiencia">Experiencia</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="proyectos">Proyectos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="publicaciones">Publicaciones</button>
+      </nav>
+
+      <div class="profile-body">
+        <main class="profile-main">
+          <section class="profile-section" data-section="resumen" aria-hidden="false">
+            <p class="muted">Abogada con experiencia en derecho ambiental y social. Acompaña procesos de licenciamiento, debida diligencia y acuerdos comunitarios, fortaleciendo la gobernanza y la participación efectiva.</p>
+            <ul class="klist">
+              <li class="kitem"><strong>Especialidades:</strong> licenciamiento, consultas y audiencias, debida diligencia socioambiental.</li>
+              <li class="kitem"><strong>Logros:</strong> acuerdos de gestión con comunidades; rutas de cumplimiento claras y verificables.</li>
+              <li class="kitem"><strong>Herramientas:</strong> análisis normativo, matrices de cumplimiento, metodologías participativas.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="experiencia" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>2022–hoy:</strong> Asesoría jurídica — EcoTegido de Paz.</li>
+              <li class="kitem"><strong>2017–2022:</strong> Consultoría legal — ONG y entidades territoriales.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="proyectos" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>Rutas de licenciamiento</strong> — restauración y educación ambiental (2024–2025).</li>
+              <li class="kitem"><strong>Protocolos de participación</strong> — lineamientos con enfoque territorial (2023–2024).</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="publicaciones" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem">Guzmán, C. (2024). Participación efectiva en proyectos ambientales. Guía práctica.</li>
+            </ul>
+          </section>
+        </main>
+        <aside class="profile-aside">
+          <div class="metrics">
+            <div class="metric"><strong>10+</strong><span class="muted">Procesos de licencia</span></div>
+            <div class="metric"><strong>6</strong><span class="muted">Acuerdos comunitarios</span></div>
+            <div class="metric"><strong>0</strong><span class="muted">Incumplimientos</span></div>
+          </div>
+          <div class="profile-cta">
+            <a class="btn btn-primary" href="contacto.html">Revisar cumplimiento</a>
+            <a class="btn btn-outline" href="#">Solicitar reunión</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Henry Cañares -->
+  <div class="profile-overlay" id="profile-p4" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profile-p4-title">
+    <div class="profile-sheet" tabindex="-1">
+      <header class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">
+          <img src="assets/images/team/p4@640.webp" alt="" width="176" height="176" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="profile-title">
+          <h3 id="profile-p4-title">Henry Cañares</h3>
+          <div class="role">Arquitecto — Diseño Territorial</div>
+          <div class="meta" style="margin-top:.35rem; display:flex; gap:.35rem; flex-wrap:wrap">
+            <span class="pill">Bioclimática</span><span class="pill">Espacio público</span><span class="pill">Paisajismo</span>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn-outline" href="#" aria-label="LinkedIn de Henry Cañares">LinkedIn</a>
+          <button class="profile-close" data-profile-close>Salir</button>
+        </div>
+      </header>
+
+      <nav class="profile-tabs" aria-label="Secciones de perfil" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="resumen">Resumen</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="experiencia">Experiencia</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="proyectos">Proyectos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="publicaciones">Publicaciones</button>
+      </nav>
+
+      <div class="profile-body">
+        <main class="profile-main">
+          <section class="profile-section" data-section="resumen" aria-hidden="false">
+            <p class="muted">Arquitecto con enfoque bioclimático y de paisaje. Diseña espacios educativos y de restauración que integran confort, materiales locales y ecodiseño, fortaleciendo el vínculo comunidad–territorio.</p>
+            <ul class="klist">
+              <li class="kitem"><strong>Especialidades:</strong> equipamientos educativos, senderos interpretativos, mobiliario de bajo impacto.</li>
+              <li class="kitem"><strong>Logros:</strong> +6 espacios comunitarios diseñados; reducción de consumo energético con estrategias pasivas.</li>
+              <li class="kitem"><strong>Herramientas:</strong> Revit/SketchUp, QGIS, criterios EDGE/LEED básicos.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="experiencia" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>2023–hoy:</strong> Arquitectura y paisaje — EcoTegido de Paz.</li>
+              <li class="kitem"><strong>2016–2023:</strong> Proyectos arquitectónicos y urbanos — firmas y sector público.</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="proyectos" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem"><strong>Aula viva</strong> — aula exterior con cubierta vegetal (2024–2025).</li>
+              <li class="kitem"><strong>Parque de humedal</strong> — senderos y señalética interpretativa (2023–2024).</li>
+            </ul>
+          </section>
+          <section class="profile-section" data-section="publicaciones" aria-hidden="true">
+            <ul class="klist">
+              <li class="kitem">Cañares, H. (2024). Arquitectura para restauración ecológica. Documento técnico.</li>
+            </ul>
+          </section>
+        </main>
+        <aside class="profile-aside">
+          <div class="metrics">
+            <div class="metric"><strong>+6</strong><span class="muted">Espacios creados</span></div>
+            <div class="metric"><strong>-25%</strong><span class="muted">Demanda energética</span></div>
+            <div class="metric"><strong>3</strong><span class="muted">Senderos</span></div>
+          </div>
+          <div class="profile-cta">
+            <a class="btn btn-primary" href="contacto.html">Diseñar espacio</a>
+            <a class="btn btn-outline" href="#">Portafolio</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON-LD enriquecido -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"EcoTegido de Paz",
+    "url":"https://tu-dominio/",
+    "logo":"https://tu-dominio/assets/images/logo_ppl.png",
+    "sameAs": [],
+    "slogan": "Soluciones con evidencia para la vida y la paz",
+    "knowsAbout": ["Restauración ecológica","Economía circular","Gestión del agua","Gobernanza","Educación ambiental"],
+    "member": [
+      {"@type":"Person","name":"Aleyda Chaves","jobTitle":"Ing. Ambiental — Restauración y Agua"},
+      {"@type":"Person","name":"Jhonny Cortes","jobTitle":"Ing. de Sistemas — Datos y Plataformas"},
+      {"@type":"Person","name":"Cony Guzmán","jobTitle":"Abogada — Gobernanza y Cumplimiento"},
+      {"@type":"Person","name":"Henry Cañares","jobTitle":"Arquitecto — Diseño Territorial"}
+    ]
+  }
+  </script>
+
+  <script>
+    // Año
+    document.getElementById('y').textContent=new Date().getFullYear();
+
+    // Hero fade
+    (function(){
+      const hero=document.querySelector('.page-hero');
+      const img=hero?.querySelector('img');
+      if(!hero||!img) return;
+      const mark=()=>hero.classList.add('is-loaded');
+      if(img.complete && img.naturalWidth>0){ requestAnimationFrame(()=>setTimeout(mark,80)); }
+      else{ img.addEventListener('load',mark,{once:true}); setTimeout(mark,1500); }
+    })();
+
+    // Nav activo
+    (function(){
+      const path=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+      document.querySelectorAll('.nav a[href]').forEach(a=>{
+        const href=(a.getAttribute('href')||'').trim().toLowerCase().replace(/^\.\//,'').replace(/^\/+/,'');
+        if(href===path) a.setAttribute('aria-current','page');
+      });
+    })();
+
+    // Subnav active on scroll
+    (function(){
+      const links=[...document.querySelectorAll('[data-subnav]')];
+      const ids=links.map(a=>a.getAttribute('href')).filter(Boolean).map(h=>h.replace('#',''));
+      const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);
+      const setActive=(id)=>{
+        links.forEach(a=>a.setAttribute('aria-current', String(a.getAttribute('href')==='#'+id)));
+      };
+      const obs=new IntersectionObserver(entries=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting) setActive(en.target.id);
+        });
+      }, {rootMargin:'-40% 0px -50% 0px', threshold:.01});
+      sections.forEach(s=>obs.observe(s));
+    })();
+
+    // Spotlight hover team cards
+    (function(){
+      document.querySelectorAll('.team-card').forEach(card=>{
+        card.addEventListener('pointermove', e=>{
+          const r=card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left)+'px');
+          card.style.setProperty('--my', (e.clientY - r.top)+'px');
+        }, {passive:true});
+      });
+    })();
+
+    // Perfiles avanzados: abrir, tabs y accesibilidad
+    (function(){
+      // Abrir perfil
+      document.querySelectorAll('[data-profile]').forEach(btn=>{
+        btn.addEventListener('click', e=>{
+          e.preventDefault();
+          const sel = btn.getAttribute('data-profile');
+          const overlay = document.querySelector(sel);
+          if(!overlay) return;
+
+          overlay._invoker = btn;
+          overlay.setAttribute('aria-hidden','false');
+          document.body.style.overflow='hidden';
+
+          const sheet = overlay.querySelector('.profile-sheet');
+          sheet.focus();
+
+          const move = (ev)=>{
+            const r = sheet.getBoundingClientRect();
+            sheet.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+            sheet.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+          };
+          overlay.addEventListener('pointermove', move, {passive:true});
+
+          const close = ()=>{
+            overlay.setAttribute('aria-hidden','true');
+            document.body.style.overflow='';
+            overlay.removeEventListener('pointermove', move);
+            overlay._invoker?.focus();
+          };
+
+          overlay.addEventListener('click', (ev)=>{
+            if(ev.target === overlay) close();
+          });
+
+          overlay.querySelectorAll('[data-profile-close]').forEach(x=>{
+            x.addEventListener('click', close);
+          });
+
+          function onEsc(ev){ if(ev.key==='Escape'){ close(); document.removeEventListener('keydown', onEsc); } }
+          document.addEventListener('keydown', onEsc);
+
+          // Tabs
+          const tabs = overlay.querySelectorAll('.tab-btn');
+          const sections = overlay.querySelectorAll('.profile-section');
+          tabs.forEach(tab=>{
+            tab.addEventListener('click', ()=>{
+              const name = tab.getAttribute('data-tab');
+              tabs.forEach(t=>t.setAttribute('aria-selected', String(t===tab)));
+              sections.forEach(sec=>sec.setAttribute('aria-hidden', String(sec.getAttribute('data-section')!==name)));
+            });
+          });
+        });
+      });
+    })();
+
+    // Acordeón
+    (function(){
+      document.querySelectorAll('.ac-item .ac-h').forEach(h=>{
+        h.addEventListener('click', ()=>{
+          const item=h.parentElement;
+          const expanded=item.getAttribute('aria-expanded')==='true';
+          item.setAttribute('aria-expanded', String(!expanded));
+          const content=item.querySelector('.ac-c');
+          if(!content) return;
+          if(!expanded){
+            content.style.maxHeight=content.scrollHeight+'px';
+          }else{
+            content.style.maxHeight='0px';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

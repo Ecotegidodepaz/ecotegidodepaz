@@ -1,0 +1,30 @@
+{
+  "kpis": [
+    { "label": "Hectáreas restauradas", "value": 128, "suffix": " ha" },
+    { "label": "Árboles nativos", "value": 84000, "suffix": "" },
+    { "label": "Personas capacitadas", "value": 5200, "suffix": "" },
+    { "label": "Aprovechamiento", "value": 620, "suffix": " t" }
+  ],
+  "series1": {
+    "labels": ["T1-2024","T2-2024","T3-2024","T4-2024","T1-2025","T2-2025","T3-2025"],
+    "plantacion_ha": [8, 12, 16, 20, 22, 26, 24],
+    "supervivencia_pct": [86, 88, 90, 91, 92, 93, 92]
+  },
+  "series2": {
+    "labels": ["T1-2024","T2-2024","T3-2024","T4-2024","T1-2025","T2-2025","T3-2025"],
+    "personas": [240, 420, 680, 920, 1200, 1450, 1700],
+    "aprovechamiento_t": [28, 36, 44, 58, 76, 92, 110]
+  },
+  "series3": {
+    "labels": ["T1-2024","T2-2024","T3-2024","T4-2024","T1-2025","T2-2025","T3-2025"],
+    "organicos_t": [10, 14, 16, 20, 24, 28, 30],
+    "reciclables_t": [8, 10, 12, 16, 20, 24, 28],
+    "raee_t": [2, 3, 3, 4, 5, 6, 7],
+    "otros_t": [8, 9, 13, 18, 27, 34, 45]
+  },
+  "frentes": [
+    { "title": "Restauración", "kpis": [["Hectáreas", "128 ha"], ["Supervivencia 90d", "92%"], ["Especies nativas", "+38"]] },
+    { "title": "Educación", "kpis": [["Capacitados", "5.2k"], ["Instituciones", "36"], ["Satisfacción", "92 NPS"]] },
+    { "title": "Economía circular", "kpis": [["Aprovechamiento", "620 t"], ["Tasa promedio", "38%"], ["Puntos limpios", "42"]] }
+  ]
+}

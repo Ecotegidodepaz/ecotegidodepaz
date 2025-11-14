@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mini Impacto • EcoTegido de Paz</title>
+  <style>
+    :root{ --bg:#071612; --ink:#eaf7ef; --muted:#a9c4b5; --card:#0e1f1d }
+    html,body{height:100%}
+    body{margin:0;background:transparent;color:var(--ink);font:600 14px/1.5 Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.8rem}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.5rem}
+    .kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.55rem .6rem;text-align:center}
+    .kpi strong{display:block;font-size:1.1rem}
+    svg{width:100%;height:auto}
+  </style>
+</head>
+<body>
+  <div class="card" id="root" role="group" aria-label="Indicadores de impacto"></div>
+
+  <script>
+  (async function(){
+    // 1) Permite pasar un JSON por ?data=URL, si no, usa ../assets/data/impacto.json
+    const params = new URLSearchParams(location.search);
+    const json = params.get('data') || '../assets/data/impacto.json';
+
+    // 2) Cargar datos
+    let DATA;
+    try{
+      const res = await fetch(json, {cache:'no-store'});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      DATA = await res.json();
+    }catch(e){
+      document.getElementById('root').textContent = 'No se pudo cargar el impacto.';
+      console.error('Error cargando JSON:', e);
+      return;
+    }
+
+    // 3) Renderizar 3 KPIs y una mini serie
+    const root = document.getElementById('root');
+    const top = (DATA.kpis || []).slice(0,3);
+    root.innerHTML = `
+      <div class="grid">
+        ${top.map(k=>`<div class="kpi"><strong>${Intl.NumberFormat('es-CO').format(k.value)}${k.suffix||''}</strong><span style="color:#a9c4b5">${k.label}</span></div>`).join('')}
+      </div>
+      <svg viewBox="0 0 340 120" role="img" aria-label="Tendencia de capacitaciones">
+        <g transform="translate(30,10)">
+          <rect x="0" y="0" width="280" height="80" rx="8" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"></rect>
+        </g>
+      </svg>
+    `;
+
+    // Línea simple con la serie de personas capacitadas (series2.personas)
+    const labels = DATA.series2?.labels || [];
+    const y = DATA.series2?.personas || [];
+    if(labels.length && y.length){
+      const svg = root.querySelector('svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      const x0=30, y0=10, w=280, h=80;
+      const yMin=0, yMax=Math.max(...y)*1.15;
+      const dx = w/(labels.length-1 || 1);
+      const mapY = v => y0 + h - ((v - yMin)/(yMax - yMin))*h;
+
+      let d='';
+      for(let i=0;i<labels.length;i++){
+        const x=x0+i*dx, yy=mapY(y[i]);
+        d += (i?`L${x},${yy}`:`M${x},${yy}`);
+      }
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke','#56D87A');
+      path.setAttribute('stroke-width','2');
+      svg.appendChild(path);
+    }
+  })();
+  </script>
+</body>
+</html>

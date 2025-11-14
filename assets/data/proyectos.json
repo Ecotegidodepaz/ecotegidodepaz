@@ -1,0 +1,82 @@
+[
+  {
+    "id": "pgirs-sanpedro",
+    "titulo": "PGIRS San Pedro — Cartilla Digital",
+    "linea": "PGIRS",
+    "anio": 2025,
+    "imagen": "assets/images/pgirs-cartilla-hero.webp",
+    "imagenes": [
+      "assets/images/pgirs-cartilla-hero.webp",
+      "assets/images/pgirs-cartilla-rutas.webp",
+      "assets/images/pgirs-cartilla-indicadores.webp"
+    ],
+    "descripcion": "Cartilla digital interactiva del Plan de Gestión Integral de Residuos Sólidos 2025–2036. SEO optimizado, Open Graph, despliegue en Vercel CDN y dominio público.",
+    "etiquetas": ["PGIRS", "Caso de estudio", "CDN global"],
+    "validaciones": ["Core Web Vitals", "OG/Twitter cards", "Dominio público"],
+    "kpis": ["TTFB < 200ms", "Accesibilidad mejorada", "Metadatos sociales completos"],
+    "enlace": "https://pgirs-sanpedro.vercel.app/?utm_source=hub&utm_medium=sheet&utm_campaign=pgirs_case",
+    "alt": "Pantalla de la cartilla PGIRS San Pedro con indicadores y módulos interactivos",
+    "fases": [
+      "Diseño UX/UI (Q1)",
+      "Desarrollo y SEO (Q2)",
+      "Despliegue CDN (Q3)",
+      "Monitoreo Core Web Vitals (Q4+)"
+    ],
+    "destacado": true
+  },
+  {
+    "id": "p1",
+    "titulo": "Corredor biológico Andino",
+    "linea": "Restauración",
+    "anio": 2024,
+    "imagen": "assets/images/proyecto-bosques@900x1200.webp",
+    "imagenes": [
+      "assets/images/proyecto-bosques@900x1200.webp",
+      "assets/images/proyecto-bosques@1920x900.webp"
+    ],
+    "descripcion": "Restauración de 15 ha de bosque andino con monitoreo de biodiversidad y calidad de agua.",
+    "etiquetas": ["Restauración", "Monitoreo", "2024"],
+    "validaciones": ["Datos verificados", "Geo-referenciado", "Con aliados"],
+    "kpis": ["15 ha restauradas", "+32% recarga hídrica", "12 especies monitoreadas"],
+    "enlace": "caso-corredor.html",
+    "alt": "Corredor andino restaurado: 15 ha y +32% recarga hídrica",
+    "fases": ["Diseño (Q1)", "Implementación (Q2–Q3)", "Seguimiento (Q4+)"],
+    "destacado": true
+  },
+  {
+    "id": "p2",
+    "titulo": "Circuito de reciclaje urbano",
+    "linea": "Economía circular",
+    "anio": 2025,
+    "imagen": "assets/images/servicios-economia-circular@900x1200.webp",
+    "imagenes": [
+      "assets/images/servicios-economia-circular@900x1200.webp"
+    ],
+    "descripcion": "Implementación de trazabilidad para aumentar recuperación de materiales y formalizar actores.",
+    "etiquetas": ["Economía circular", "Trazabilidad", "2025"],
+    "validaciones": ["Datos verificados", "Geo-referenciado", "Con aliados"],
+    "kpis": ["+28% recuperación", "7 actores formalizados", "Rutas optimizadas"],
+    "enlace": "caso-circuito.html",
+    "alt": "Circuito urbano de reciclaje con trazabilidad digital",
+    "fases": ["Diagnóstico (Q1)", "Despliegue (Q2–Q3)", "Optimización (Q4+)"],
+    "destacado": true
+  },
+  {
+    "id": "p3",
+    "titulo": "Humedales para recarga hídrica",
+    "linea": "Agua",
+    "anio": 2023,
+    "imagen": "assets/images/proyecto-agua-viva@900x1200.webp",
+    "imagenes": [
+      "assets/images/proyecto-agua-viva@900x1200.webp"
+    ],
+    "descripcion": "Diseño y rehabilitación de humedales priorizando caudales ecológicos y biodiversidad.",
+    "etiquetas": ["Agua", "Restauración", "2023"],
+    "validaciones": ["Datos verificados", "Geo-referenciado", "Con aliados"],
+    "kpis": ["3 humedales rehabilitados", "Caudal +18%", "Biodiversidad +40%"],
+    "enlace": "caso-humedales.html",
+    "alt": "Humedales para recarga hídrica con soluciones basadas en la naturaleza",
+    "fases": ["Línea base (Q1)", "Intervención (Q2–Q3)", "Seguimiento (Q4+)"],
+    "destacado": false
+  }
+]

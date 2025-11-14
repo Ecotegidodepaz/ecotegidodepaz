@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contacto | EcoTegido de Paz</title>
+  <meta name="description" content="Agenda un diagnóstico gratuito de 30 minutos o escríbenos para iniciar tu proyecto de sostenibilidad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/images/favicon.png" />
+
+  <style>
+    :root{
+      --bg:#071612;
+      --surface:#0e1f1d;
+      --text:#eaf7ef;
+      --muted:#9fb2a9;
+      --muted-2:#94A3B8;
+      --ring:#56d87a;
+      --ring-2:#59C7FF;
+      --border:rgba(255,255,255,.08);
+      --border-strong:rgba(86,216,122,.35);
+      --pill-bg:rgba(86,216,122,.12);
+      --pill-bd:rgba(86,216,122,.25);
+      --shadow:0 10px 24px rgba(0,0,0,.22);
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    .container{max-width:1000px;margin:0 auto}
+    .section{padding:4rem 1.25rem}
+
+    /* Header */
+    .site-header{background:#061310;border-bottom:1px solid rgba(255,255,255,.06)}
+    .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+    .brand span{font-weight:800;color:#e7fff5}
+    .nav{display:flex;gap:.6rem;flex-wrap:wrap}
+    .nav a{
+      color:#dff7ea;text-decoration:none;padding:.45rem .6rem;border-radius:10px;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .nav a:hover{background:var(--pill-bg)}
+    .nav a[aria-current="page"]{
+      background: linear-gradient(90deg, rgba(86,216,122,.16), rgba(86,216,122,.10));
+      border: 1px solid var(--border-strong);
+      color: #f2fff8;
+    }
+
+    /* Hero */
+    .page-hero{
+      position:relative; overflow:hidden; color:#fff;
+      display:grid; place-items:center; text-align:center;
+      min-height:50vh;
+      padding:7rem 1.25rem 3rem;
+      
+    }
+    .hero-bg, .hero-lqip, .hero-gradient{ position:absolute; inset:0 }
+    .hero-bg picture, .hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 40% }
+    .hero-lqip{
+      z-index:10;
+      background: url('assets/images/hero-home@48x24.webp') center 40%/cover no-repeat;
+      filter: blur(18px); transform: scale(1.06); opacity:.96;
+      transition: opacity .7s ease, filter .7s ease, transform .7s ease;
+    }
+    .hero-gradient{
+      z-index:20; pointer-events:none;
+      background: linear-gradient(180deg, rgba(3,7,18,.50) 0%, rgba(3,7,18,.46) 38%, rgba(3,7,18,.64) 100%);
+      opacity:1; transition: opacity .7s ease;
+    }
+    .page-hero.is-loaded .hero-lqip{ opacity:0; filter: blur(0); transform: scale(1) }
+    .page-hero.is-loaded .hero-gradient{ opacity:.72 }
+    @media (max-width:768px){ .page-hero{ min-height:44vh; padding-top:6rem } }
+
+    /* Cards y layout */
+    .grid{
+      display:grid; gap:1.25rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width:900px){
+      .grid{ grid-template-columns: 1.25fr .85fr }
+    }
+    .card{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:1rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,.16);
+      transition: border-color .25s ease, transform .25s ease;
+    }
+    .card:hover{ border-color:var(--border-strong); transform: translateY(-2px) }
+
+    /* Formulario */
+    form{display:grid;gap:.9rem}
+    .row{display:grid;gap:.75rem;grid-template-columns:1fr}
+    @media (min-width:760px){.row{grid-template-columns:1fr 1fr}}
+    label{font-weight:600; display:block; margin-bottom:.35rem}
+    input,textarea,select{
+      width:100%; border:1px solid rgba(255,255,255,.15); background:#0b1a17; color:#e8faf2;
+      border-radius:10px; padding:.75rem .85rem; font-size:1rem
+    }
+    input::placeholder, textarea::placeholder{ color:#9fb2a9 }
+    input:focus,textarea:focus,select:focus{ outline:none; box-shadow:0 0 0 3px rgba(89,199,255,.30); border-color:var(--ring-2) }
+    .hint{ font-size:.85rem; color:var(--muted-2) }
+    .err{ color:#ffd1d1; font-size:.85rem; display:none }
+    .field.invalid .err{ display:block }
+    .field.invalid input, .field.invalid textarea, .field.invalid select{ border-color:#ff6b6b; box-shadow:0 0 0 3px rgba(255,107,107,.15) }
+
+    .btn{appearance:none;border:0;cursor:pointer;border-radius:12px;padding:.9rem 1rem;font-weight:700;text-decoration:none}
+    .btn-primary{color:#052b1f;background:linear-gradient(135deg,#56D87A,#59C7FF)}
+    .btn-ghost{background:transparent; border:1px solid var(--border); color:#dff7ea}
+    .actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+
+    .list{display:grid; gap:.6rem; padding:0; margin:0; list-style:none}
+    .list li{display:flex; gap:.6rem; align-items:flex-start}
+    .badge{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:999px;
+      background:var(--pill-bg); border:1px solid var(--pill-bd); font-weight:700; color:#d7f7ec; flex:0 0 auto}
+
+    .muted{ color:var(--muted) }
+
+    /* Footer */
+    .site-footer{border-top:1px solid rgba(255,255,255,.08);padding:2rem 0}
+  </style>
+
+  <!-- Preload hero -->
+  <link rel="preload" as="image"
+        href="assets/images/hero-home@1920x900.webp"
+        imagesrcset="assets/images/hero-home@900x1200.webp 900w, assets/images/hero-home@1920x900.webp 1920w"
+        imagesizes="100vw" fetchpriority="high" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo_ppl.png" alt="EcoTegido de Paz" width="40" height="40" style="width:40px;height:40px;object-fit:contain">
+        <span>EcoTegido de Paz</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="impacto.html">Impacto</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html" aria-current="page">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="hero-title">
+    <div class="hero-lqip" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 768px)" srcset="assets/images/hero-home@900x1200.webp">
+        <img src="assets/images/hero-home@1920x900.webp" alt="" decoding="async" width="1920" height="900" />
+      </picture>
+    </div>
+    <div class="hero-gradient" aria-hidden="true"></div>
+    <div class="container" style="position:relative; z-index:30">
+      <h1 id="hero-title">Hablemos de tu proyecto</h1>
+      <p class="muted">Cuéntanos tu contexto o agenda una llamada de diagnóstico.</p>
+      <div class="actions" style="justify-content:center;margin-top:.6rem">
+        <a class="btn btn-ghost" href="#form">Ir al formulario</a>
+        <a class="btn btn-primary" href="https://calendly.com/" target="_blank" rel="noopener">Agendar 30 min</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="section">
+    <div class="container grid">
+      <!-- Formulario -->
+      <section class="card" id="form" aria-labelledby="form-title">
+        <h2 id="form-title" style="margin-top:0">Formulario de contacto</h2>
+        <p class="muted" style="margin-top:-.25rem">Respondemos en 24–48 h hábiles. Campos marcados con “*” son obligatorios.</p>
+
+        <form id="contactForm" novalidate>
+          <!-- honeypot anti-spam -->
+          <input type="text" name="website" autocomplete="off" style="position:absolute;left:-9999px;top:-9999px" tabindex="-1" aria-hidden="true">
+
+          <div class="row">
+            <div class="field">
+              <label for="nombre">Nombre *</label>
+              <input id="nombre" name="nombre" required placeholder="Tu nombre completo" autocomplete="name" />
+              <div class="err">Por favor escribe tu nombre.</div>
+            </div>
+            <div class="field">
+              <label for="email">Correo *</label>
+              <input id="email" name="email" type="email" required placeholder="tu@correo.com" autocomplete="email" />
+              <div class="err">Ingresa un correo válido.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="empresa">Empresa/Entidad</label>
+              <input id="empresa" name="empresa" placeholder="Nombre de la organización" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="tema">Interés principal</label>
+              <select id="tema" name="tema" aria-label="Interés principal">
+                <option>Restauración ecológica</option>
+                <option>Economía circular</option>
+                <option>Agua</option>
+                <option>Educación ambiental</option>
+                <option>Huella / carbono</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos brevemente tu necesidad"></textarea>
+            <div class="hint">Sugerencia: indica territorio, objetivo y tiempos.</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="reset">Limpiar</button>
+            <button class="btn btn-primary" type="submit" id="sendBtn">Enviar</button>
+          </div>
+
+          <p id="formMsg" class="muted" role="status" style="display:none;margin:.4rem 0 0"></p>
+        </form>
+      </section>
+
+      <!-- Tarjeta lateral -->
+      <aside class="card" aria-labelledby="side-title">
+        <h2 id="side-title" style="margin-top:0">Contacto directo</h2>
+        <ul class="list" style="margin-bottom:1rem">
+          <li><span class="badge">✉</span> <a href="mailto:info@ecotegido.org" style="color:#dff7ea">info@ecotegido.org</a></li>
+          <li><span class="badge">☎</span> <a href="tel:+573001112233" style="color:#dff7ea">+57 300 111 22 33</a></li>
+          <li><span class="badge">▶</span> <a href="https://wa.me/573001112233" target="_blank" rel="noopener" style="color:#dff7ea">WhatsApp</a></li>
+        </ul>
+
+        <h3 style="margin:.6rem 0 .35rem">¿Cómo trabajamos?</h3>
+        <ul class="list">
+          <li><span class="badge">1</span> Diagnóstico y alcance</li>
+          <li><span class="badge">2</span> Diseño técnico con métricas</li>
+          <li><span class="badge">3</span> Implementación y trazabilidad</li>
+        </ul>
+
+        <h3 style="margin:1rem 0 .35rem">Preguntas rápidas</h3>
+        <details>
+          <summary><strong>¿El diagnóstico es gratuito?</strong></summary>
+          <p class="muted" style="margin:.4rem 0 0">Sí, una llamada de 30 minutos para entender contexto y definir pasos.</p>
+        </details>
+        <details>
+          <summary><strong>¿Qué datos mínimos necesitan?</strong></summary>
+          <p class="muted" style="margin:.4rem 0 0">Ubicación, objetivo, restricciones y responsables. Si hay datasets, mejor.</p>
+        </details>
+
+        <div class="actions" style="margin-top:1rem">
+          <button class="btn btn-ghost" id="shareBtn" type="button">Compartir</button>
+          <a class="btn btn-primary" href="https://calendly.com/" target="_blank" rel="noopener">Agendar 30 min</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="display:grid;gap:1rem">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <img src="assets/images/logo_ppl.png" alt="EcoTegido de Paz" width="28" height="28" />
+        <strong>EcoTegido de Paz</strong>
+      </div>
+      <div class="muted" style="font-size:.95rem">© <span id="y"></span> EcoTegido de Paz. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- JSON-LD para SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contacto | EcoTegido de Paz",
+    "url": "https://tu-dominio/contacto.html",
+    "about": "Agenda un diagnóstico gratuito o escríbenos para iniciar tu proyecto de sostenibilidad",
+    "publisher": {
+      "@type": "Organization",
+      "name": "EcoTegido de Paz",
+      "url": "https://tu-dominio/",
+      "logo": "https://tu-dominio/assets/images/logo_ppl.png"
+    }
+  }
+  </script>
+
+  <script>
+    // Año en footer
+    document.getElementById('y').textContent=new Date().getFullYear();
+
+    // Hero: marcar cargado para desvanecer LQIP
+    (function(){
+      const hero=document.querySelector('.page-hero');
+      const img=hero?.querySelector('img');
+      if(!hero||!img) return;
+      const mark=()=>hero.classList.add('is-loaded');
+      if(img.complete && img.naturalWidth>0){ requestAnimationFrame(()=>setTimeout(mark,80)); }
+      else{
+        img.addEventListener('load',mark,{once:true});
+        setTimeout(mark,1200);
+      }
+    })();
+
+    // Validación accesible + envío simulado
+    (function(){
+      const f = document.getElementById('contactForm');
+      if(!f) return;
+      const msg = document.getElementById('formMsg');
+      const btn = document.getElementById('sendBtn');
+
+      function invalidate(field, on){
+        const wrap = field.closest('.field');
+        if(wrap){
+          wrap.classList.toggle('invalid', !!on);
+          const err = wrap.querySelector('.err'); if(err) err.style.display = on ? 'block' : 'none';
+        }
+      }
+
+      function validate(){
+        let ok = true;
+        const nombre = f.nombre;
+        const email  = f.email;
+        if(!nombre.value.trim()){ invalidate(nombre,true); ok=false; } else invalidate(nombre,false);
+        const re=/^\S+@\S+\.\S+$/;
+        if(!re.test(email.value.trim())){ invalidate(email,true); ok=false; } else invalidate(email,false);
+        return ok;
+      }
+
+      f.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        if(f.website && f.website.value){ return; } // honeypot
+
+        if(!validate()) return;
+
+        btn.disabled=true; btn.textContent='Enviando...';
+        msg.style.display='block'; msg.textContent='Procesando tu solicitud...';
+
+        try{
+          await new Promise(r=>setTimeout(r,900));
+          msg.textContent='¡Gracias! Te contactaremos muy pronto.';
+          f.reset();
+        }catch(_){
+          msg.textContent='Ocurrió un error. Intenta de nuevo más tarde.';
+        }finally{
+          btn.disabled=false; btn.textContent='Enviar';
+        }
+      });
+    })();
+
+    // Compartir
+    (function(){
+      const btn = document.getElementById('shareBtn');
+      if(!btn) return;
+      btn.addEventListener('click', async ()=>{
+        const url = location.href;
+        const text = 'Te comparto el contacto de EcoTegido de Paz';
+        if(navigator.share){
+          try{ await navigator.share({title:'Contacto EcoTegido', text, url}); }catch(_){}
+        }else{
+          try{
+            await navigator.clipboard.writeText(url);
+            btn.textContent='Enlace copiado';
+            setTimeout(()=>btn.textContent='Compartir',1200);
+          }catch(_){}
+        }
+      });
+    })();
+
+    // Marcado automático del enlace activo en el menú (robusto)
+    document.addEventListener('DOMContentLoaded', function(){
+      let path = location.pathname.split('/').pop();
+      if (!path) path = 'index.html';
+      path = path.toLowerCase();
+
+      document.querySelectorAll('.nav a[href]').forEach(a=>{
+        let href = (a.getAttribute('href')||'').trim().toLowerCase();
+        href = href.replace(/^\.\//,'');  // ./contacto.html -> contacto.html
+        href = href.replace(/^\/+/,'');   // /contacto.html  -> contacto.html
+        if (href === path) a.setAttribute('aria-current','page');
+        if (path === 'index.html' && (href === '' || href === './' )) {
+          a.setAttribute('aria-current','page');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

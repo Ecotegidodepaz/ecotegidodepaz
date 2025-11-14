@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoTegido de Paz | Soluciones ambientales con impacto verificado</title>
+  <meta name="description" content="Fundación ambiental en Colombia. Restauración ecológica, educación ambiental y economía circular con entregables claros, plazos definidos y KPIs verificables." />
+  <link rel="canonical" href="https://mysite.com/" />
+
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#071612" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EcoTegido de Paz | Soluciones ambientales con impacto verificado" />
+  <meta property="og:description" content="Restauración ecológica, educación ambiental y economía circular con KPIs, evidencias y transparencia abierta." />
+  <meta property="og:url" content="https://mysite.com/" />
+  <meta property="og:image" content="https://mysite.com/assets/images/hero-home@1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EcoTegido de Paz | Soluciones ambientales con impacto verificado" />
+  <meta name="twitter:description" content="KPIs, evidencias y transparencia. Restauración ecológica, educación y economía circular." />
+  <meta name="twitter:image" content="https://mysite.com/assets/images/hero-home@1200x630.jpg" />
+
+  <!-- Fuentes sin bloqueo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"></noscript>
+
+  <!-- CSS diferido opcional -->
+  <link rel="preload" as="style" href="assets/css/home.defer.css" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/home.defer.css"></noscript>
+
+  <link rel="icon" href="assets/images/favicon.png" sizes="32x32" />
+
+  <!-- Preload hero -->
+  <link rel="preload" as="image"
+        href="assets/images/hero-home@1920x900.webp"
+        imagesrcset="assets/images/hero-home@900x1200.webp 900w, assets/images/hero-home@1920x900.webp 1920w"
+        imagesizes="100vw"
+        fetchpriority="high">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "EcoTegido de Paz",
+        "url": "https://mysite.com",
+        "logo": "https://mysite.com/assets/images/logo_ppl.png",
+        "description": "Fundación ambiental en Colombia con enfoque en restauración ecológica, educación ambiental y economía circular con KPIs verificables.",
+        "sameAs": [
+          "https://www.facebook.com/TU_PAGINA",
+          "https://www.instagram.com/TU_USUARIO/",
+          "https://www.linkedin.com/company/TU_COMPANIA/",
+          "https://www.youtube.com/@TU_CANAL"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "url": "https://mysite.com",
+        "name": "EcoTegido de Paz",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://mysite.com/buscar?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"WebPage","name":"Inicio | EcoTegido de Paz","url":"https://mysite.com/","description":"Soluciones ambientales con impacto medible."},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://mysite.com/"}]}
+    ]
+  }
+  </script>
+
+  <!-- CSS crítico mínimo -->
+  <style>
+    :root{
+      --brand-g:#2FC365; --brand-b:#259BE6;
+      --bg:#071612; --surface:#0e1f1d; --text:#eaf7ef; --muted:#a9c4b5;
+      --radius:14px; --ease-std:cubic-bezier(.22,.61,.36,1); --ease-soft:cubic-bezier(.16,.84,.44,1);
+      --elev-1: 0 1px 0 rgba(255,255,255,.04), 0 8px 16px rgba(0,0,0,.20);
+      --elev-2: 0 2px 0 rgba(255,255,255,.05), 0 12px 24px rgba(0,0,0,.22);
+      --elev-3: 0 4px 0 rgba(255,255,255,.06), 0 18px 36px rgba(0,0,0,.26);
+    }
+    *{box-sizing:border-box}
+    html{scroll-padding-top:86px;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    /* Importante: no dar fondo por defecto a img (evita “cajón” en logo) */
+    img{max-width:100%;height:auto;display:block;background:transparent}
+
+    a,button,input,select,summary{outline:2.5px solid transparent;outline-offset:2px}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:rgba(37,155,230,.55)}
+    .container{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+    .container.wide{max-width:1200px}
+    .section{padding:4rem 0}
+    section.section{content-visibility:auto;contain-intrinsic-size:800px}
+    .skip-link{position:absolute;top:-40px;left:1rem;z-index:1000;background:#fff;color:#052b1f;padding:.6rem .8rem;border-radius:10px;text-decoration:none;box-shadow:var(--elev-2);transition:top .2s var(--ease-std)}
+    .skip-link:focus{top:.75rem}
+
+    /* Header idéntico al resto de páginas */
+    header[role="banner"]{background:#061310;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:50}
+    .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0} /* altura igualada */
+    .brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:inherit;background:transparent;border:0;padding:0}
+    .brand-logo{background:transparent;border:0;box-shadow:none;display:block;width:36px;height:36px;object-fit:contain;border-radius:0}
+    .brand span{font-weight:800;color:#e7fff5}
+
+    nav.nav{display:flex;gap:.6rem;flex-wrap:wrap}
+    .nav a{color:#dff7ea;text-decoration:none;padding:.45rem .6rem;border-radius:10px}
+    .nav a[aria-current="page"], .nav a:hover{background:rgba(86,216,122,.12)}
+
+    h1,h2,h3{color:#f3fff7}
+    h1{font-weight:800;font-size:clamp(2.45rem,5.2vw,4rem);line-height:1.05;letter-spacing:-0.016em;text-wrap:balance;margin:.25rem 0 .9rem;}
+    h2{font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-0.01em;margin:0 0 .4rem;text-wrap:balance;}
+    h3{font-weight:700;font-size:clamp(1.1rem,2vw,1.25rem);letter-spacing:-0.005em;}
+    p{font-size:clamp(1rem,1.15vw,1.125rem);line-height:1.75;color:#d9efe4;}
+    .muted{color:var(--muted)}
+
+    .hero{position:relative;display:grid;place-items:center;text-align:center;min-height:68vh;padding:7rem 1.25rem 4rem;overflow:hidden;isolation:isolate;color:#fff}
+    .hero-media{position:absolute;inset:0;z-index:-2;transform:translateZ(0);will-change:transform}
+    .hero-media::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url('assets/images/hero-home@48x24.webp');background-size:cover;background-position:center 40%;filter:blur(18px);transform:scale(1.08)}
+    .hero-media.loaded::before{opacity:0;filter:blur(0);transition:opacity .4s var(--ease-std)}
+    .hero-gradient{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,12,10,.66) 0%,rgba(5,12,10,.58) 38%,rgba(5,12,10,.70) 100%),radial-gradient(1000px 420px at 50% 0%,rgba(37,155,230,.10),transparent 65%)}
+    .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(7,22,18,.92));pointer-events:none}
+    .breadcrumbs{font-size:.95rem;color:#cfeadd;margin:0 0 .75rem}
+    .hero p{margin:0 auto;max-width:720px;text-shadow:0 1px 2px rgba(0,0,0,.38)}
+    .hero-chips{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-top:.75rem}
+    .chip{display:inline-flex;align-items:center;gap:.4rem;height:32px;padding:0 .65rem;border-radius:999px;font-weight:600;font-size:.92rem;color:#dff7ea;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18)}
+    @media (max-width:768px){ .hero{ min-height:58vh; padding-top:6rem } }
+
+    .btn{appearance:none;border:0;cursor:pointer;border-radius:12px;padding:.9rem 1.1rem;font-weight:700;text-decoration:none}
+    .btn-primary{color:#052b1f;background:linear-gradient(135deg,#56D87A,#59C7FF);box-shadow:var(--elev-2);transition:transform .12s var(--ease-soft),filter .22s var(--ease-std),box-shadow .22s var(--ease-std),background-position .22s var(--ease-soft);background-size:140% 140%;background-position:0% 50%}
+    .btn-primary:hover{filter:saturate(1.05) brightness(1.02);transform:translateY(-1px);box-shadow:var(--elev-3);background-position:100% 50%}
+    .btn-primary:active{transform:translateY(1px)}
+    .btn-outline{color:#dff7ea;border:1px solid rgba(255,255,255,.28);background:transparent;transition:border-color .18s var(--ease-std),background .18s var(--ease-std)}
+    .btn-outline:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+    .btn,.chip{transition:transform .12s var(--ease-soft),box-shadow .2s var(--ease-std),filter .2s}
+    .btn:active,.chip:active{transform:translateY(1px)}
+
+    .about-summary{padding:3.5rem 0;position:relative}
+    .about-summary::before{content:"";position:absolute;inset:0;background:radial-gradient(1000px 420px at 20% 0%,rgba(89,199,255,.06),transparent 60%),radial-gradient(900px 380px at 80% 100%,rgba(86,216,122,.05),transparent 60%);pointer-events:none;z-index:0}
+    .about-summary .container{position:relative;z-index:1;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:1rem;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));box-shadow:0 10px 22px rgba(0,0,0,.18)}
+    .about-summary .header{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+    .about-summary h2{margin:0}
+    .about-summary .lead{color:var(--muted);max-width:680px;margin:0}
+    .about-summary .grid{display:grid;gap:1rem}
+    @media(min-width:900px){.about-summary .grid{grid-template-columns:repeat(3,1fr)}}
+    .about-card{border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:1rem;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));transition:transform .2s var(--ease-soft),border-color .2s var(--ease-std),box-shadow .2s var(--ease-std)}
+
+    .services-grid,.trust-grid,.t-grid,.aliados-grid,.kpis,.trust-metrics{display:grid;gap:1rem}
+    .services-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .trust-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .t-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+    .aliados-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:center}
+    .kpis,.trust-metrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));text-align:center}
+
+    .service-card,.trust-card,.t-card,.ally,.kpi{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:1rem}
+    .trust-ico,.service-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.08);margin-bottom:.4rem}
+    .ally{display:grid;place-items:center;padding:.75rem;background:transparent;border:1px dashed rgba(255,255,255,.08)}
+    .ally img{max-width:220px;max-height:120px;width:auto;height:auto}
+
+    .hero-trust{margin-top:.6rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;color:#dff7ea;font-weight:600;opacity:.92}
+    footer[role="contentinfo"]{border-top:1px solid rgba(255,255,255,.08);padding:2rem 0;margin-top:1rem}
+
+    .wa-fab{position:fixed;right:16px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#052b1f;border-radius:28px;box-shadow:var(--elev-2);text-decoration:none;font-weight:800;height:56px;padding:0 16px;font-size:16px}
+    .wh-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:70;padding:1rem}
+    .wh-modal[aria-hidden="false"]{display:flex}
+    .wh-dialog{background:var(--surface);color:var(--text);border:1px solid rgba(255,255,255,.08);border-radius:14px;width:min(520px,96vw);padding:1rem;display:grid;gap:.75rem}
+    .wh-dialog input,.wh-dialog select{background:#071612;color:#eaf7ef;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.6rem .7rem}
+
+    .reveal{opacity:1}
+    @media (prefers-reduced-motion:no-preference){
+      .reveal{opacity:0;transform:translateY(12px)}
+      .reveal.in{opacity:1;transform:none;transition:opacity .6s var(--ease-std),transform .6s var(--ease-std)}
+    }
+  </style>
+
+  <!-- CSS principal del proyecto -->
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Overrides finales (incluyen fix de tarjetas y aliados ya entregados) -->
+  <style>
+    /* Medios consistentes en tarjetas */
+    .service-card{
+      display:grid;
+      grid-template-rows:auto auto auto 1fr auto;
+      gap:.75rem;
+    }
+    .service-card .card-media{
+      position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:.25rem;
+    }
+    @media (max-width:699px){ .service-card .card-media{aspect-ratio:4/3} }
+    @supports not (aspect-ratio:1){ .service-card .card-media::before{content:"";display:block;padding-top:56.25%} }
+    .service-card .card-media picture,
+    .service-card .card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:12px;display:block!important;max-width:none!important}
+
+    /* Aliados y clientes */
+    .aliados-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;align-items:center;justify-items:center}
+    .ally{width:100%;min-height:120px;display:grid;place-items:center;padding:.75rem;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02))}
+    .ally img{max-width:180px;max-height:90px;width:auto;height:auto;filter:saturate(1.05) contrast(1.02)}
+    .ally img[src$=".svg"]{max-width:180px;max-height:90px}
+    .ally:hover{box-shadow:0 8px 20px rgba(0,0,0,.18);border-color:rgba(255,255,255,.16);transition:box-shadow .2s ease,border-color .2s ease}
+
+    /* Reveal en grid para evitar saltos */
+    .aliados-grid.reveal{opacity:1;transform:none}
+
+    /* Espaciados finos */
+    #aliados.section{padding-bottom:2rem}
+    #impacto-metricas .container{margin-top:0}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido</a>
+
+  <!-- Sprite SVG (iconos) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.48 17.52 2 11.94 2S2 6.48 2 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.24.2 2.24.2v2.46h-1.27c-1.25 0-1.64.78-1.64 1.58v1.9h2.79l-.45 2.9h-2.34V22c4.78-.75 8.46-4.92 8.46-9.94z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm5.75-2.75a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 2.5 6a2.5 2.5 0 0 1 2.48-2.5zM3 8h4v13H3zm7 0h3.8v1.78h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.07V21H18v-5.47c0-1.31-.02-3-1.82-3-1.82 0-2.1 1.42-2.1 2.9V21h-4z"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 7.1a3.03 3.03 0 0 0-2.13-2.14C19.5 4.5 12 4.5 12 4.5s-7.5 0-9.37.46A3.03 3.03 0 0 0 .5 7.1 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 4.9 3.03 3.03 0 0 0 2.13 2.14C4.5 19.5 12 19.5 12 19.5s7.5 0 9.37-.46a3.03 3.03 0 0 0 2.13-2.14c.34-1.63.5-3.27.5-4.9s-.16-3.27-.5-4.9zM9.75 15.02v-6l6 3-6 3z"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.02 0C5.5 0 .2 5.3.2 11.83A11.75 11.75 0 0 0 2.9 19.6L1.6 24l4.53-1.2a11.9 11.9 0 0 0 5.88 1.57h.02c6.53 0 11.83-5.3 11.83-11.83 0-3.17-1.23-6.15-3.34-8.26zM12.03 21.4h-.02a9.6 9.6 0 0 1-4.89-1.34l-.35-.2-2.7.72.72-2.63-.24-.38A9.58 9.58 0 0 1 2.4 11.8c0-5.3 4.3-9.6 9.62-9.6 2.57 0 4.98 1 6.8 2.82a9.58 9.58 0 0 1 2.8 6.77c0 5.3-4.3 9.6-9.6 9.6zm5.52-7.2c-.3-.15-1.77-.87-2.05-.98-.27-.1-.47-.15-.67.15-.2.3-.77.98-.95 1.18-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.77-1.64-2.06-.17-.3 0-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.48 0 1.45 1.07 2.85 1.22 3.05.15.2 2.1 3.2 5.07 4.49.71.31 1.27.5 1.7.65.71.22 1.36.19 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" role="banner">
+    <div class="container wrap">
+      <a href="index.html" class="brand" aria-label="Ir al inicio">
+        <img class="brand-logo" src="assets/images/logo_ppl.png" alt="EcoTegido de Paz" width="36" height="36" />
+        <span>EcoTegido de Paz</span>
+      </a>
+      <nav class="nav" role="navigation" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="impacto.html">Impacto</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="home-hero-title">
+    <div class="hero-media" id="heroMedia" aria-hidden="true">
+      <picture>
+        <source type="image/webp"
+                srcset="assets/images/hero-home@900x1200.webp 900w, assets/images/hero-home@1920x900.webp 1920w"
+                sizes="100vw">
+        <img src="assets/images/hero-home@1920x900.webp" alt="" width="1920" height="900" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;">
+      </picture>
+    </div>
+    <div class="hero-gradient" aria-hidden="true"></div>
+
+    <div class="container reveal">
+      <nav aria-label="breadcrumb" class="breadcrumbs">
+        <ol style="list-style:none;display:flex;gap:.5rem;justify-content:center;padding:0;margin:0">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+        </ol>
+      </nav>
+      <h1 id="home-hero-title">Soluciones ambientales con impacto medible</h1>
+      <p>Restauración ecológica, educación ambiental y economía circular con entregables claros, plazos definidos y KPIs verificables.</p>
+      <div class="hero-chips" aria-label="Prueba social">
+        <span class="chip">38 proyectos entregados</span>
+        <span class="chip">92 NPS</span>
+        <span class="chip">Transparencia abierta</span>
+      </div>
+      <div class="hero-trust" role="status" aria-label="Compromisos clave">
+        <span>✓ KPIs verificables</span>
+        <span>✓ Plazos por hitos</span>
+        <span>✓ Evidencias públicas</span>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#servicios-destacados" aria-label="Explorar servicios destacados">Recibe un diagnóstico en 24h</a>
+        <a class="btn btn-outline" href="#" data-open="wh-modal" aria-controls="wh-modal" aria-expanded="false" aria-label="Solicitar diagnóstico por WhatsApp">Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resumen Nosotros -->
+  <section class="about-summary" aria-labelledby="about-home-title" id="resumen-nosotros">
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2 id="about-home-title">Nosotros, en breve</h2>
+          <p class="lead muted">Propósito, enfoque y forma de trabajo de EcoTegido de Paz, con base en nuestro objeto social.</p>
+        </div>
+        <div class="about-actions" role="navigation" aria-label="Navegación rápida de Nosotros">
+          <a class="btn btn-outline" href="nosotros.html#proposito">Propósito</a>
+          <a class="btn btn-outline" href="nosotros.html#enfoques-title">Enfoques</a>
+          <a class="btn btn-outline" href="nosotros.html#equipo-title">Equipo</a>
+        </div>
+      </div>
+
+      <div class="grid" role="list" aria-label="Resumen de pilares">
+        <article class="about-card reveal" role="listitem">
+          <h3>Misión</h3>
+          <p>Diseñamos y ejecutamos soluciones integrales con equipos interdisciplinarios, garantizando participación, trazabilidad y sostenibilidad.</p>
+        </article>
+        <article class="about-card reveal" role="listitem">
+          <h3>Visión</h3>
+          <p>Ser referente al articular ciencia, tecnología y saberes locales para transformar territorios con impacto verificable y abierto.</p>
+        </article>
+        <article class="about-card reveal" role="listitem">
+          <h3>Enfoques</h3>
+          <p>Seis frentes: socioeconómico, ambiental, agropecuario, organizacional, cultural y turístico.</p>
+        </article>
+      </div>
+
+      <div class="about-cta">
+        <a href="nosotros.html" class="btn btn-primary" aria-label="Ir a la página Nosotros">Conoce más</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" role="main">
+    <!-- Servicios destacados -->
+    <section class="section" aria-labelledby="servicios-destacados" id="servicios-destacados">
+      <div class="container wide">
+        <header class="reveal" style="text-align:center;max-width:760px;margin:0 auto 1rem">
+          <h2 id="servicios-destacados-title">Servicios destacados</h2>
+          <p class="muted">Líneas con entregables y tiempos definidos para resultados medibles.</p>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="card-media" aria-hidden="true">
+              <picture>
+                <source type="image/webp"
+                        srcset="assets/images/servicios-restauracion@1920x900.webp 1920w, assets/images/servicios-restauracion@900x1200.webp 900w"
+                        sizes="(max-width:699px) 94vw, (max-width:1023px) 46vw, 30vw">
+                <img src="assets/images/servicios-restauracion@1920x900.webp" alt="" width="600" height="400" loading="lazy" decoding="async" fetchpriority="low">
+              </picture>
+            </div>
+            <div class="service-icon" aria-hidden="true">🌳</div>
+            <h3 style="margin:0">Restauración ecológica</h3>
+            <p class="muted">Corredores biológicos, reforestación nativa y monitoreo con supervivencia objetivo ≥ 90% a 90 días.</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <a href="servicios.html#listado-servicios" class="btn btn-outline" aria-label="Ver más sobre Restauración ecológica">Ver más</a>
+              <a href="proyectos.html?linea=Restauración" class="btn btn-outline" aria-label="Ver evidencia de Restauración ecológica">Ver evidencia</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="card-media" aria-hidden="true">
+              <picture>
+                <source type="image/webp"
+                        srcset="assets/images/servicios-educacion@1920x900.webp 1920w, assets/images/servicios-educacion@900x1200.webp 900w"
+                        sizes="(max-width:699px) 94vw, (max-width:1023px) 46vw, 30vw">
+                <img src="assets/images/servicios-educacion@1920x900.webp" alt="" width="600" height="400" loading="lazy" decoding="async" fetchpriority="low">
+              </picture>
+            </div>
+            <div class="service-icon" aria-hidden="true">🎓</div>
+            <h3 style="margin:0">Educación ambiental</h3>
+            <p class="muted">Programas escolares y corporativos con evaluación pre/post y reportes de mejora de ≥ 2x en participación.</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <a href="servicios.html#listado-servicios" class="btn btn-outline" aria-label="Ver más sobre Educación ambiental">Ver más</a>
+              <a href="proyectos.html?q=Educación" class="btn btn-outline" aria-label="Ver evidencia relacionada con Educación ambiental">Ver evidencia</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="card-media" aria-hidden="true">
+              <picture>
+                <source type="image/webp"
+                        srcset="assets/images/servicios-economia-circular@1920x900.webp 1920w, assets/images/servicios-economia-circular@900x1200.webp 900w"
+                        sizes="(max-width:699px) 94vw, (max-width:1023px) 46vw, 30vw">
+                <img src="assets/images/servicios-economia-circular@1920x900.webp" alt="" width="600" height="400" loading="lazy" decoding="async" fetchpriority="low">
+              </picture>
+            </div>
+            <div class="service-icon" aria-hidden="true">♻️</div>
+            <h3 style="margin:0">Economía circular</h3>
+            <p class="muted">Diagnóstico, valorización y trazabilidad con metas de +30% en tasa de aprovechamiento en 6 meses.</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <a href="servicios.html#listado-servicios" class="btn btn-outline" aria-label="Ver más sobre Economía circular">Ver más</a>
+              <a href="proyectos.html?linea=Economía%20circular" class="btn btn-outline" aria-label="Ver evidencia de Economía circular">Ver evidencia</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos destacados -->
+    <section class="section" aria-labelledby="proyectos-dest" id="proyectos-dest">
+      <div class="container wide">
+        <header class="reveal" style="text-align:center;max-width:760px;margin:0 auto 1rem">
+          <h2 id="proyectos-dest-title">Proyectos destacados</h2>
+          <p class="muted">Casos recientes con KPIs y evidencia.</p>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <a href="proyectos.html?linea=Agua&q=cuenca" style="text-decoration:none;color:inherit" aria-label="Abrir proyectos filtrados por Agua y búsqueda 'cuenca'">
+              <div class="card-media" aria-hidden="true">
+                <picture>
+                  <source type="image/webp"
+                          srcset="assets/images/proyecto-agua-viva@1920x900.webp 1920w, assets/images/proyecto-agua-viva@900x1200.webp 900w"
+                          sizes="(max-width:699px) 94vw, (max-width:1023px) 46vw, 30vw">
+                  <img src="assets/images/proyecto-agua-viva@1920x900.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <h3 style="margin:.5rem 0 0">Cuenca alta • Agua</h3>
+              <p class="muted">+25 ha reforestadas · 92% supervivencia 90d</p>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <a href="proyectos.html?q=educación" style="text-decoration:none;color:inherit" aria-label="Abrir proyectos relacionados con Educación">
+              <div class="card-media" aria-hidden="true">
+                <picture>
+                  <source type="image/webp"
+                          srcset="assets/images/proyecto-bosques@1920x900.webp 1920w, assets/images/proyecto-bosques@900x1200.webp 900w"
+                          sizes="(max-width:699px) 94vw, (max-width:1023px) 46vw, 30vw">
+                  <img src="assets/images/proyecto-bosques@1920x900.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <h3 style="margin:.5rem 0 0">Programa escolar • Educación</h3>
+              <p class="muted">1.2k estudiantes · +2.3x en evaluación</p>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <a href="proyectos.html?linea=Economía%20circular&q=planta" style="text-decoration:none;color:inherit" aria-label="Abrir proyectos de Economía circular (búsqueda 'planta')">
+              <div class="card-media" aria-hidden="true">
+                <picture>
+                  <source type="image/webp"
+                          srcset="assets/images/servicios-economia-circular@1920x900.webp 1920w, assets/images/servicios-economia-circular@900x1200.webp 900w"
+                          sizes="(max-width:699px) 94vw, (max-width:1023px) 46vw, 30vw">
+                  <img src="assets/images/servicios-economia-circular@1920x900.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <h3 style="margin:.5rem 0 0">Planta • Economía circular</h3>
+              <p class="muted">+38% tasa de aprovechamiento</p>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Razones de confianza -->
+    <section class="section" aria-labelledby="trust-title" id="confianza">
+      <div class="container">
+        <header class="reveal" style="text-align:center;max-width:760px;margin:0 auto 1.25rem">
+          <h2 id="trust-title">Por qué confiar en nosotros</h2>
+          <p class="muted">Compromisos claros con transparencia y resultados medibles.</p>
+        </header>
+
+        <div class="trust-grid">
+          <article class="trust-card reveal">
+            <div class="trust-ico" aria-hidden="true">✓</div>
+            <h3>KPIs y evidencias</h3>
+            <p class="muted">Definimos indicadores desde el inicio y entregamos reportes con fotos, georreferencias y bitácoras.</p>
+          </article>
+          <article class="trust-card reveal">
+            <div class="trust-ico" aria-hidden="true">⏱️</div>
+            <h3>Plazos y entregables</h3>
+            <p class="muted">Cronograma por hitos con responsables y checklists de calidad.</p>
+          </article>
+          <article class="trust-card reveal">
+            <div class="trust-ico" aria-hidden="true">🔒</div>
+            <h3>Transparencia</h3>
+            <p class="muted">Trazabilidad de compras y contratación. Acceso a carpeta compartida.</p>
+          </article>
+          <article class="trust-card reveal">
+            <div class="trust-ico" aria-hidden="true">🌱</div>
+            <h3>Enfoque local</h3>
+            <p class="muted">Equipo local y proveedores de la región para maximizar impacto social.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="section" aria-labelledby="testimonios-title" id="testimonios">
+      <div class="container">
+        <header class="reveal" style="text-align:center;max-width:760px;margin:0 auto 1.25rem">
+          <h2 id="testimonios-title">Lo que dicen nuestros aliados</h2>
+          <p class="muted">Comentarios breves sobre resultados y trabajo conjunto.</p>
+        </header>
+
+        <div class="t-grid">
+          <figure class="t-card reveal" aria-label="Testimonio de Juliana R.">
+            <div class="t-avatar" role="img" aria-label="Foto de Juliana R.">JR</div>
+            <blockquote>“Entregaron el proyecto antes de lo previsto y con indicadores claros. Excelente equipo.”</blockquote>
+            <figcaption><strong>Juliana R.</strong> · Coordinadora Ambiental, Alcaldía</figcaption>
+          </figure>
+
+          <figure class="t-card reveal" aria-label="Testimonio de Camilo P.">
+            <div class="t-avatar" role="img" aria-label="Foto de Camilo P.">CP</div>
+            <blockquote>“La capacitación elevó la participación estudiantil más del doble.”</blockquote>
+            <figcaption><strong>Camilo P.</strong> · Rector, IE Rural</figcaption>
+          </figure>
+
+          <figure class="t-card reveal" aria-label="Testimonio de Andrés M.">
+            <div class="t-avatar" role="img" aria-label="Foto de Andrés M.">AM</div>
+            <blockquote>“Implementamos rutas de economía circular con trazabilidad real.”</blockquote>
+            <figcaption><strong>Andrés M.</strong> · Operaciones, Planta</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aliados y Clientes -->
+    <section class="section" aria-labelledby="aliados-title" id="aliados">
+      <div class="container wide">
+        <header class="reveal" style="text-align:center;max-width:760px;margin:0 auto 1.25rem">
+          <h2 id="aliados-title">Aliados y clientes</h2>
+          <p class="muted">Organizaciones que confían en nuestro trabajo.</p>
+        </header>
+
+        <ul class="aliados-grid reveal" aria-label="Logos de aliados">
+          <li>
+            <figure class="ally">
+              <img src="assets/images/aliados/avicola-san-antonio.svg" alt="Avícola San Antonio" loading="lazy" decoding="async">
+            </figure>
+          </li>
+          <li>
+            <figure class="ally">
+              <img src="assets/images/aliados/granja-la-sierra.svg" alt="Granja La Sierra" loading="lazy" decoding="async">
+            </figure>
+          </li>
+          <li>
+            <figure class="ally">
+              <img src="assets/images/aliados/hospital-departamental.svg" alt="Hospital Departamental" loading="lazy" decoding="async">
+            </figure>
+          </li>
+          <li>
+            <figure class="ally">
+              <img src="assets/images/aliados/lava-autos-castrillon.svg" alt="Lava Autos Castrillón" loading="lazy" decoding="async">
+            </figure>
+          </li>
+          <li>
+            <figure class="ally">
+              <img src="assets/images/aliados/marroquineria-san-luis.svg" alt="Marroquinería San Luis" loading="lazy" decoding="async">
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Impacto en cifras -->
+    <section class="section" aria-labelledby="impacto-metricas" id="impacto-metricas">
+      <div class="container">
+        <div class="trust-metrics reveal" aria-label="Métricas de confianza">
+          <div><strong>6+ años</strong><span class="muted">Experiencia</span></div>
+          <div><strong>38 proyectos</strong><span class="muted">Entregados</span></div>
+          <div><strong>92 NPS</strong><span class="muted">Satisfacción</span></div>
+        </div>
+
+        <header class="reveal" style="text-align:center;max-width:760px;margin:0 auto 1rem">
+          <h2>Impacto en cifras</h2>
+          <p class="muted">Indicadores acumulados de nuestros proyectos.</p>
+        </header>
+        <div class="kpis">
+          <div class="kpi reveal"><strong>128 ha</strong><span class="muted">Restauración</span></div>
+          <div class="kpi reveal"><strong>84k</strong><span class="muted">Árboles nativos</span></div>
+          <div class="kpi reveal"><strong>5.2k</strong><span class="muted">Personas capacitadas</span></div>
+          <div class="kpi reveal"><strong>620 t</strong><span class="muted">Aprovechamiento</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sello de transparencia -->
+    <section class="section" aria-labelledby="transparencia-title" id="transparencia">
+      <div class="container" style="text-align:center">
+        <div class="seal reveal" role="region" aria-labelledby="transparencia-title">
+          <div id="transparencia-title" class="seal-badge" aria-label="Sello de transparencia">Transparencia</div>
+          <p class="muted" style="margin:.4rem 0 0.8rem">Acceso a documentos y resultados auditables.</p>
+          <div class="seal-actions" role="navigation" aria-label="Enlaces de transparencia">
+            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">Carpeta de evidencias</a>
+            <a class="btn btn-outline" href="impacto.html#kpis" aria-label="Ver KPIs y metodología">KPIs y metodología</a>
+            <a class="btn btn-outline" href="contacto.html#contratacion" aria-label="Ver procesos de contratación">Contratación</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="section" aria-labelledby="cta-final-title">
+      <div class="container" style="text-align:center">
+        <div class="reveal" style="display:inline-grid;gap:.6rem;place-items:center;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.25rem;background:rgba(47,195,101,.07)">
+          <h3 id="cta-final-title" style="margin:0">¿Listos para iniciar un proyecto?</h3>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
+            <a class="btn btn-primary" href="#" data-open="wh-modal" aria-controls="wh-modal" aria-expanded="false" aria-label="Agendar diagnóstico por WhatsApp">Agendar diagnóstico</a>
+            <a class="btn btn-outline" href="servicios.html" aria-label="Ver todos los servicios">Ver servicios</a>
+          </div>
+          <div class="quick-qa" aria-label="Opciones rápidas por WhatsApp" style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem">
+            <a class="btn btn-outline" href="https://wa.me/573001112233?text=Quiero%20Restauraci%C3%B3n%20Ecol%C3%B3gica" target="_blank" rel="noopener">Restauración</a>
+            <a class="btn btn-outline" href="https://wa.me/573001112233?text=Estoy%20interesado%20en%20Educaci%C3%B3n%20Ambiental" target="_blank" rel="noopener">Educación</a>
+            <a class="btn btn-outline" href="https://wa.me/573001112233?text=Necesito%20Econom%C3%ADa%20Circular" target="_blank" rel="noopener">Economía circular</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container" style="display:grid;gap:1rem">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <img src="assets/images/logo_ppl.png" alt="EcoTegido de Paz" width="28" height="28" />
+        <strong>EcoTegido de Paz</strong>
+      </div>
+
+      <nav class="social-nav" role="navigation" aria-label="Redes sociales">
+        <ul class="social-list" style="display:flex;gap:.6rem;flex-wrap:wrap;list-style:none;padding:0;margin:0">
+          <li><a href="https://www.facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Abrir Facebook de EcoTegido de Paz" title="Facebook"><svg aria-hidden="true" width="22" height="22"><use href="#i-facebook"></use></svg><span class="sr-only">Facebook</span></a></li>
+          <li><a href="https://www.instagram.com/TU_USUARIO/" target="_blank" rel="noopener" aria-label="Abrir Instagram de EcoTegido de Paz" title="Instagram"><svg aria-hidden="true" width="22" height="22"><use href="#i-instagram"></use></svg><span class="sr-only">Instagram</span></a></li>
+          <li><a href="https://www.linkedin.com/company/TU_COMPANIA/" target="_blank" rel="noopener" aria-label="Abrir LinkedIn de EcoTegido de Paz" title="LinkedIn"><svg aria-hidden="true" width="22" height="22"><use href="#i-linkedin"></use></svg><span class="sr-only">LinkedIn</span></a></li>
+          <li><a href="https://www.youtube.com/@TU_CANAL" target="_blank" rel="noopener" aria-label="Abrir YouTube de EcoTegido de Paz" title="YouTube"><svg aria-hidden="true" width="22" height="22"><use href="#i-youtube"></use></svg><span class="sr-only">YouTube</span></a></li>
+        </ul>
+      </nav>
+
+      <div style="color:#9fb2a9;font-size:.95rem">© <span id="y"></span> EcoTegido de Paz. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp: FAB -->
+  <a id="whatsapp-float" href="https://wa.me/573216047921?text=" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp" class="wa-fab" title="Chatear por WhatsApp">
+    <svg class="wa-icon" aria-hidden="true" width="22" height="22"><use href="#i-whatsapp"></use></svg>
+    <span class="wa-label">Escríbenos</span>
+  </a>
+
+  <!-- WhatsApp: Modal accesible -->
+  <div id="wh-modal" class="wh-modal" aria-hidden="true" role="dialog" aria-labelledby="wh-modal-title" aria-describedby="wh-modal-desc" aria-modal="true">
+    <div class="wh-dialog" role="document">
+      <h4 id="wh-modal-title" style="margin-top:0">Agenda por WhatsApp</h4>
+      <p id="wh-modal-desc" class="muted" style="margin-top:-.3rem">Déjanos tus datos y te llevamos directo a WhatsApp con un mensaje prellenado.</p>
+      <form id="wh-form">
+        <label>Nombre <input type="text" name="name" required autocomplete="name" /></label>
+        <label>Interés
+          <select name="interest" required>
+            <option value="Restauración ecológica">Restauración ecológica</option>
+            <option value="Educación ambiental">Educación ambiental</option>
+            <option value="Economía circular">Economía circular</option>
+          </select>
+        </label>
+        <label>Ciudad/Región <input type="text" name="city" required /></label>
+        <div class="wh-actions" style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary">Continuar en WhatsApp</button>
+          <button type="button" class="btn btn-outline" id="close-wh-modal">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS del proyecto -->
+  <script>
+    (function(){
+      const style=document.createElement('style');
+      style.textContent='.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}';
+      document.head.appendChild(style);
+    })();
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // WhatsApp FAB con UTM
+    (function(){
+      const phone = '573216047921';
+      const el = document.getElementById('whatsapp-float');
+      if(!el) return;
+      const section = location.hash ? `Sección: ${location.hash}` : 'Sección: inicio';
+      const pageUrl = `${location.origin}${location.pathname}`;
+      const utm = 'utm_source=site&utm_medium=fab&utm_campaign=home_whatsapp';
+      const msg = `Hola EcoTegido de Paz 👋%0AQuiero un diagnóstico.%0AURL: ${pageUrl}?${utm}%0A${section}`;
+      const waUrl = `https://wa.me/${phone}?text=${msg}`;
+      el.href = waUrl;
+      el.addEventListener('click', (e)=>{
+        try{ const win = window.open(waUrl, '_blank', 'noopener'); if(!win) location.href = waUrl; e.preventDefault(); }catch(_){}
+      });
+    })();
+
+    // Hero LQIP -> loaded
+    (function(){
+      const media = document.getElementById('heroMedia');
+      if(!media) return;
+      const img = media.querySelector('img');
+      if(!img) return;
+      if(img.complete) media.classList.add('loaded');
+      else img.addEventListener('load', ()=> media.classList.add('loaded'), {once:true});
+      setTimeout(()=>media.classList.add('loaded'), 1500);
+    })();
+
+    // Modal WhatsApp accesible + UTM
+    (function(){
+      const phone = '573216047921';
+      const modal = document.getElementById('wh-modal');
+      const dialog = modal.querySelector('.wh-dialog');
+      const openers = document.querySelectorAll('[data-open="wh-modal"]');
+      const closeBtn = document.getElementById('close-wh-modal');
+      const form = document.getElementById('wh-form');
+      let lastTrigger = null;
+
+      function getFocusable(root){
+        return root.querySelectorAll('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      }
+      function openModal(trigger){
+        lastTrigger = trigger || null;
+        modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        const f = getFocusable(dialog);
+        if(f.length) f[0].focus();
+        openers.forEach(op => op.setAttribute('aria-expanded','true'));
+      }
+      function closeModal(){
+        modal.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        openers.forEach(op => op.setAttribute('aria-expanded','false'));
+        if(lastTrigger) lastTrigger.focus();
+      }
+      document.addEventListener('click', function(e){
+        const opener = e.target.closest?.('[data-open="wh-modal"]');
+        if(opener){ e.preventDefault(); openModal(opener); return; }
+        if(e.target === modal){ closeModal(); }
+      });
+      closeBtn && closeBtn.addEventListener('click', closeModal);
+      document.addEventListener('keydown', function(e){
+        if(modal.getAttribute('aria-hidden') === 'true') return;
+        if(e.key === 'Escape'){ e.preventDefault(); closeModal(); }
+        if(e.key === 'Tab'){
+          const f = Array.from(getFocusable(dialog));
+          if(!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+          else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        }
+      });
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = (fd.get('name')||'').toString().trim();
+        const interest = fd.get('interest');
+        const city = (fd.get('city')||'').toString().trim();
+        const page = `${location.origin}${location.pathname}${location.hash}`;
+        const utm='utm_source=site&utm_medium=modal&utm_campaign=home_whatsapp';
+        const text = encodeURIComponent(`Hola, soy ${name}. Me interesa: ${interest}. Ciudad/Región: ${city}. Quiero agendar un diagnóstico. Página: ${page}?${utm}`);
+        window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
+        closeModal();
+      });
+    })();
+
+    // Parallax suave del hero
+    (function(){
+      const media = document.getElementById('heroMedia');
+      if(!media) return;
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let ticking = false;
+      function onScroll(){
+        if(ticking) return; ticking = true;
+        requestAnimationFrame(()=>{
+          const y = window.scrollY || window.pageYOffset;
+          const offset = Math.max(-20, Math.min(20, y * 0.03));
+          media.style.transform = `translate3d(0, ${offset}px, 0)`;
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive:true });
+    })();
+
+    // Revelado progresivo
+    (function(){
+      const groups = document.querySelectorAll('section, .container');
+      if(!('IntersectionObserver' in window)){
+        document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            const container = entry.target;
+            const items = container.querySelectorAll('.reveal:not(.in)');
+            items.forEach((el, i)=>{
+              setTimeout(()=> el.classList.add('in'), i * 80);
+            });
+            io.unobserve(container);
+          }
+        });
+      },{ threshold: 0.16 });
+      groups.forEach(g => io.observe(g));
+    })();
+
+    // Halo táctil en cards
+    (function(){
+      const cards = document.querySelectorAll('.service-card');
+      cards.forEach(card=>{
+        card.addEventListener('pointermove', (e)=>{
+          const r = card.getBoundingClientRect();
+          const mx = ((e.clientX - r.left) / r.width)*100;
+          const my = ((e.clientY - r.top) / r.height)*100;
+          card.style.setProperty('--mx', mx+'%');
+          card.style.setProperty('--my', my+'%');
+        }, {passive:true});
+      });
+    })();
+
+    // Nav activa robusta
+    document.addEventListener('DOMContentLoaded', function(){
+      let path = location.pathname.split('/').pop();
+      if (!path || path === '/') path = 'index.html';
+      path = path.toLowerCase();
+      document.querySelectorAll('.nav a[href]').forEach(a=>{
+        let href = (a.getAttribute('href')||'').trim().toLowerCase();
+        href = href.replace(/^\.\//,'').replace(/^\/+/,'');
+        if (href === path) a.setAttribute('aria-current','page');
+        if (path === 'index.html' && (href === '' || href === './' || href === 'index.html')) {
+          a.setAttribute('aria-current','page');
+        }
+      });
+    });
+  </script>
+
+  <noscript>
+    <style>.reveal{opacity:1;transform:none}</style>
+  </noscript>
+</body>
+</html>
